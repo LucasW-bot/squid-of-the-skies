@@ -25,14 +25,17 @@ h1,h2,p{margin:0}h2{font-size:32px;line-height:1.1;font-weight:400}
 #money{display:flex;gap:16px;font-size:24px;font-weight:400}#money span{display:flex;gap:8px;align-items:center}
 #money canvas{image-rendering:pixelated;width:24px;height:24px}
 .bar{height:16px;background:var(--navy);border:3px solid var(--navy);border-radius:4px;position:relative;overflow:hidden}
-.bar i{position:absolute;left:0;top:0;bottom:0;background:var(--orange)}#ink i{background:var(--pale)}#wat i{background:var(--white)}
-#hpRow,#inkRow,#watRow{display:grid;grid-template-columns:minmax(0,1fr) 64px;gap:8px;align-items:center;line-height:1}
+.bar i{position:absolute;left:0;top:0;bottom:0;background:var(--orange)}#ink i{background:var(--pale)}#wat i{background:var(--white)}#camoB i{background:var(--pale)}
+#hpRow,#inkRow,#watRow,#camoRow{display:grid;grid-template-columns:minmax(0,1fr) 64px;gap:8px;align-items:center;line-height:1}
 #tr{position:absolute;right:var(--r);top:var(--t);text-align:right;font-size:24px;font-weight:400}
 #mini{position:absolute;right:var(--r);top:calc(var(--t) + 64px);width:200px;height:200px;image-rendering:pixelated;border-radius:50%;border:4px solid var(--navy);background:var(--navy);pointer-events:auto}
 #goal{position:absolute;left:50%;top:var(--t);transform:translateX(-50%);text-align:center;width:min(420px,44vw);white-space:pre-line}
-#msg{position:absolute;left:var(--l);bottom:var(--b);width:min(400px,36vw);background:var(--navy);border-radius:4px;padding:16px}
-#msg b{display:block;font-weight:400;font-size:24px;color:var(--orange)}
-#disc{position:absolute;left:50%;top:calc(var(--t) + 56px);transform:translateX(-50%);text-align:center;width:min(620px,48vw);background:var(--navy);border-radius:4px;padding:16px 24px;display:grid;gap:8px;pointer-events:auto}#disc b{font-size:64px;line-height:.9;color:var(--orange)}#disc p{font-size:24px}#disc p:last-child{font-size:20px;color:var(--pale)}
+/* everything somebody says, and everything you find, sits bottom centre. The camera lifts the squid clear of it. */
+#msg,#disc,#talk{position:absolute;left:50%;transform:translateX(-50%);bottom:calc(var(--b) + 8px);background:var(--navy);border-radius:4px}
+#msg{width:min(760px,calc(100vw - 32px));padding:16px 24px;display:grid;grid-template-columns:minmax(0,1fr);column-gap:24px}#msg b{display:block;font-weight:400;font-size:32px;line-height:1;color:var(--orange)}#msg span{font-size:24px;margin-top:8px}
+#msg canvas{display:none;width:96px;height:120px;image-rendering:pixelated;background:var(--mid);border-radius:4px;grid-row:1/3;grid-column:1}#msg.face{grid-template-columns:96px minmax(0,1fr);grid-template-rows:auto 1fr;padding-left:16px}#msg.face canvas{display:block}#msg.face b,#msg.face span{grid-column:2}
+#disc{width:min(860px,calc(100vw - 32px));padding:20px 32px;text-align:center;display:grid;gap:8px;pointer-events:auto;border:6px solid var(--orange)}#disc b{font-size:64px;line-height:.9;color:var(--orange)}#disc p{font-size:24px}#disc p:first-child{font-size:32px;line-height:1}#disc p:last-child{font-size:20px;color:var(--pale)}
+#fx{position:fixed;inset:0;width:100%;height:100%;image-rendering:pixelated;pointer-events:none}
 #logT{display:flex;gap:8px}#logL{overflow-y:auto;touch-action:pan-y;width:100%;max-width:1080px;margin:0 auto;display:grid;gap:32px;align-content:start;padding:0 8px 24px 0}.lgA{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px 24px}.lgA h3{grid-column:1/-1;margin:0;font-size:32px;font-weight:400;color:var(--orange)}.lgA b{font-size:24px}.lgA p{color:var(--pale)}
 #pop{position:absolute;left:50%;top:34%;transform:translateX(-50%);font-size:24px;font-weight:400;white-space:nowrap}
 .arw{position:absolute;left:0;top:0;width:40px;height:40px;margin:-20px 0 0 -20px}.arw svg{display:block;width:100%;height:100%}
@@ -57,14 +60,16 @@ h1,h2,p{margin:0}h2{font-size:32px;line-height:1.1;font-weight:400}
 .touch #hpRow,.touch #inkRow,.touch #watRow{grid-template-columns:minmax(0,1fr)}.touch #tl .bar{height:10px;border-width:2px}.touch #tl .bar+b{display:none}
 .touch #mini{width:92px;height:92px;top:var(--t);border-width:3px}.touch #tr{top:calc(var(--t) + 94px);font-size:20px;width:92px;text-align:center}.touch #clock{display:none}
 .touch #goal,.touch #hud.spc #goal{left:var(--l);transform:none;text-align:left;top:calc(var(--t) + 62px);width:min(240px,calc(100vw - 136px));line-height:1}
-.touch #msg{left:var(--l);right:var(--l);width:auto;bottom:auto;top:calc(var(--t) + 126px);padding:8px 12px;line-height:1.05}.touch #msg b{font-size:20px}
-.touch #disc{left:var(--l);right:var(--l);width:auto;transform:none;bottom:auto;top:calc(var(--t) + 126px);padding:12px;gap:4px}.touch #disc b{font-size:32px}.touch #disc p{font-size:20px;line-height:1.05}
-.touch #pop{font-size:20px}.touch .arw{width:28px;height:28px;margin:-14px 0 0 -14px}.touch .arw span{top:26px}#disc:not([hidden])~#msg{display:none}#disc:not([hidden])~#pop{top:62%}
-@media(orientation:landscape){.touch #goal,.touch #hud.spc #goal{left:calc(var(--l) + 136px);top:var(--t);width:34vw}.touch #msg{right:auto;width:min(340px,40vw);top:calc(var(--t) + 72px)}.touch #disc{left:50%;right:auto;transform:translateX(-50%);width:min(440px,46vw);top:calc(var(--t) + 44px)}}
-#talk{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(var(--b) + 16px);width:min(760px,calc(100vw - 24px));background:var(--navy);border-radius:4px;padding:16px 24px 16px 16px;display:grid;grid-template-columns:96px minmax(0,1fr);gap:24px;align-items:center;cursor:pointer}#talkP{width:96px;height:120px;image-rendering:pixelated;background:var(--mid);border-radius:4px}#talkN{font-size:32px;color:var(--orange);line-height:1}#talkT{font-size:24px;min-height:84px;margin-top:8px}#talkH{color:var(--pale)}
+.touch #pop{font-size:20px}.touch .arw{width:28px;height:28px;margin:-14px 0 0 -14px}.touch .arw span{top:26px}#disc:not([hidden])~#msg{display:none}
+@media(orientation:landscape){.touch #goal,.touch #hud.spc #goal{left:calc(var(--l) + 136px);top:var(--t);width:34vw}}
+#talk{width:min(940px,calc(100vw - 32px));padding:16px 32px 16px 16px;border:6px solid var(--mid);display:grid;grid-template-columns:128px minmax(0,1fr);gap:24px;align-items:center;cursor:pointer}#talkP{width:128px;height:160px;image-rendering:pixelated;background:var(--mid);border-radius:4px}#talkN{font-size:32px;color:var(--orange);line-height:1}#talkT{font-size:32px;line-height:1.1;min-height:108px;margin-top:8px}#talkH{color:var(--pale)}
 .talking #goal,.talking #arrows,.talking #touch,.talking #msg,.talking #disc,.talking #upg{display:none!important}
-#ask{position:absolute;left:50%;top:70%;transform:translateX(-50%);font-size:24px;white-space:nowrap}#upg{position:absolute;left:var(--l);top:calc(var(--t) + 108px)}
-.touch #talk{grid-template-columns:64px minmax(0,1fr);gap:12px;padding:12px}.touch #talkP{width:64px;height:80px}.touch #talkN{font-size:24px}.touch #talkT{font-size:20px;min-height:72px;margin-top:4px;line-height:1.1}.touch #ask{font-size:20px;top:58%}.touch #upg{top:calc(var(--t) + 104px)}
+#ask{position:absolute;left:50%;top:26%;transform:translateX(-50%);font-size:24px;white-space:nowrap}#upg,#camoT{white-space:nowrap}
+.touch #talk{grid-template-columns:64px minmax(0,1fr);gap:12px;padding:12px}.touch #talkP{width:64px;height:80px}.touch #talkN{font-size:24px}.touch #talkT{font-size:20px;min-height:72px;margin-top:4px;line-height:1.1}.touch #ask{font-size:20px}.touch #camoRow,.touch #camoT{display:none}#touch [data-k=camo] span{position:absolute;font-size:24px;line-height:1}#touch [data-k=camo].cd canvas{opacity:.18}
+.touch #msg,.touch #disc{left:var(--l);right:var(--l);width:auto;transform:none;bottom:auto;top:calc(var(--t) + 126px);border:0}.touch #msg{padding:8px 12px;line-height:1.05}.touch #msg b,.touch #msg span{font-size:20px;margin:0;line-height:1.05;grid-column:1}.touch #msg.face{grid-template-columns:minmax(0,1fr)}.touch #msg canvas{display:none!important}
+.touch #disc{padding:12px;gap:4px}.touch #disc b{font-size:32px}.touch #disc p,.touch #disc p:first-child{font-size:20px;line-height:1.05}.touch #talk{width:calc(100vw - 24px);border:0;bottom:calc(var(--b) + 16px)}.touch #talkT{line-height:1.1}.touch #ask{top:58%}
+@media(orientation:landscape){.touch #msg{right:auto;width:min(340px,40vw);top:calc(var(--t) + 72px)}.touch #disc{left:50%;right:auto;transform:translateX(-50%);width:min(440px,46vw);top:calc(var(--t) + 44px)}.touch #talk{width:min(760px,calc(100vw - 24px))}}
+#disc:not([hidden])~#ask,.talking #ask{display:none}
 #title{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:space-between;text-align:center;padding:calc(var(--t) + 5vh) 16px calc(var(--b) + 5vh);cursor:pointer;pointer-events:none}
 #title h1{font:700 64px/.92 "Pixelify Sans",system-ui,sans-serif;color:var(--orange);-webkit-text-stroke:10px var(--navy)}
 #title p{font-size:24px;font-weight:400}
@@ -90,18 +95,22 @@ input[type=range]{flex:1;min-width:120px;height:44px;accent-color:var(--orange);
 .mapw span{position:absolute;left:0;top:0;white-space:nowrap;line-height:22px;pointer-events:none}.mb{font-size:24px;color:var(--orange)}.mt{z-index:2;background:var(--navy)}
 .it.one{grid-template-columns:minmax(0,1fr)!important}
 @media(max-width:720px){.top{gap:8px}.top .cash{order:3;width:100%}.row>label:has(+button){width:100%}.cols{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);gap:16px}.side{grid-template-columns:112px minmax(0,1fr)}#prev{max-height:none}.it,.it.two{grid-template-columns:minmax(0,1fr) 128px}.two>div:last-child{grid-template-columns:minmax(0,1fr)}#tl{width:152px}
- #goal{top:auto;left:var(--l);transform:none;text-align:left;top:calc(var(--t) + 96px);width:calc(100vw - 208px)}#mini{top:calc(var(--t) + 136px);width:136px;height:136px}#hud.spc #goal{top:calc(var(--t) + 120px)}#disc{top:auto;bottom:calc(var(--b) + 250px);width:calc(100vw - 32px)}#disc b{font-size:32px}#disc p{font-size:20px}#msg{width:auto;right:calc(var(--r) + 144px);bottom:auto;top:calc(var(--t) + 168px)}}
+ #goal{top:auto;left:var(--l);transform:none;text-align:left;top:calc(var(--t) + 96px);width:calc(100vw - 208px)}#mini{top:calc(var(--t) + 136px);width:136px;height:136px}#hud.spc #goal{top:calc(var(--t) + 120px)}}
 @media(max-height:460px) and (min-width:560px){.cols{grid-template-columns:minmax(0,240px) minmax(0,1fr)}#prev{max-height:32vh}.ov{gap:8px}}
 </style>
 </head>
 <body>
 <canvas id="view" tabindex="0" aria-label="Squid of the Skies 3D game view"></canvas>
+<canvas id="fx" hidden></canvas>
 <div id="hud" hidden>
   <div id="tl">
     <div id="money"><span><canvas id="icS" width="9" height="9"></canvas><b class="ol" id="nS">0</b></span><span><canvas id="icP" width="9" height="9"></canvas><b class="ol" id="nP">0</b></span></div>
     <div id="hpRow"><div class="bar" id="hp"><i></i></div><b class="ol" id="hpT">Health</b></div>
     <div id="inkRow"><div class="bar" id="ink"><i></i></div><b class="ol">Ink</b></div>
     <div id="watRow" hidden><div class="bar" id="wat"><i></i></div><b class="ol">Water</b></div>
+    <div id="camoRow" hidden><div class="bar" id="camoB"><i></i></div><b class="ol" id="camoN"></b></div>
+    <div id="camoT" class="ol" hidden></div>
+    <div id="upg" class="ol" hidden></div>
   </div>
   <div id="goal" class="ol"></div>
   <div id="tr" class="ol"><div id="depth">0 m</div><div id="clock">9:00</div></div>
@@ -109,10 +118,10 @@ input[type=range]{flex:1;min-width:120px;height:44px;accent-color:var(--orange);
   <div id="tags"></div>
   <div id="arrows"></div>
   <div id="disc" role="status" hidden><p>New discovery</p><b id="discN"></b><p id="discF"></p><p id="discC"></p></div>
-  <div id="upg" class="ol" hidden></div>
-  <div id="ask" class="ol" hidden></div>
+
   <div id="pop" class="ol" hidden></div>
-  <div id="msg" role="status" hidden><b></b><span></span></div>
+  <div id="ask" class="ol" hidden></div>
+  <div id="msg" role="status" hidden><b></b><span></span><canvas width="16" height="20"></canvas></div>
   <div id="hurt" hidden></div>
 </div>
 <div id="talk" role="dialog" aria-label="Conversation" hidden><canvas id="talkP" width="16" height="20"></canvas><div><b id="talkN"></b><p id="talkT"></p><p id="talkH"></p></div></div>
@@ -120,7 +129,7 @@ input[type=range]{flex:1;min-width:120px;height:44px;accent-color:var(--orange);
   <div id="stick"><div id="knob"></div></div>
   <button data-k="whack" aria-label="Whack"><canvas width="13" height="13"></canvas></button>
   <button data-k="ink" aria-label="Ink dash, hold to boost"><canvas width="13" height="13"></canvas></button>
-  <button data-k="camo" aria-label="Hide"><canvas width="13" height="13"></canvas></button>
+  <button data-k="camo" aria-label="Hide"><canvas width="13" height="13"></canvas><span></span></button>
   <button data-k="glow" aria-label="Glow"><canvas width="13" height="13"></canvas></button>
   <button data-k="up" aria-label="Rise"><canvas width="13" height="13"></canvas></button>
   <button data-k="down" aria-label="Sink"><canvas width="13" height="13"></canvas></button>
@@ -322,8 +331,8 @@ function drawView(rt,sc,ca,out,prev){gl.setRenderTarget(rt);gl.setClearColor(0,0
 let PXK=1;
 function resize(){const dpr=window.devicePixelRatio||1,dw=innerWidth*dpr,dh=innerHeight*dpr,tall=innerHeight>innerWidth;
  const k=max(1,round(tall?dw/208:dh/270));PXK=k/dpr;W=Math.ceil(dw/k);H=Math.ceil(dh/k);gl.setSize(W,H,false);cv.style.width=W*k/dpr+'px';cv.style.height=H*k/dpr+'px';RT.dispose();RT=mkRT(W,H);
- cam.aspect=W/H;baseFov=tall?78:60;cam.fov=baseFov;cam.updateProjectionMatrix();U.uH.value=H}
-let baseFov=60;addEventListener('resize',resize);cv.addEventListener('webglcontextlost',e=>e.preventDefault());
+ cam.aspect=W/H;baseFov=tall?88:72;cam.fov=baseFov;cam.updateProjectionMatrix();U.uH.value=H}
+let baseFov=72;addEventListener('resize',resize);cv.addEventListener('webglcontextlost',e=>e.preventDefault());
 
 // ---------- voxels ----------
 const hx=h=>typeof h==='string'?[parseInt(h.slice(1,3),16)/255,parseInt(h.slice(3,5),16)/255,parseInt(h.slice(5,7),16)/255]:h;
@@ -810,11 +819,11 @@ function moveCam(dt){if(view.fl===2){view.ret-=dt;view.yaw+=angD(view.yaw,view.s
  // optional: the camera drifts round behind you when you swim sideways
  view.idle=(view.idle||0)+dt;if(S.follow&&!view.fl&&MODE.m==='play'&&view.idle>.5&&hypot(me.v.x,me.v.z)>1.6){const a=angD(view.yaw,me.yaw);if(abs(a)<2.5)view.yaw+=clamp(a,-1,1)*1.5*dt}
  const f=view.f.set(-sin(view.yaw)*cos(view.pit),sin(view.pit),-cos(view.yaw)*cos(view.pit));const t=_a1.copy(me.p);{let l=0;const lf=MODE.m==='title'?.42:S.camH/100;for(;l<lf;l+=.1){_a2.copy(t);_a2.y+=l+.1;if(camBlocked(_a2))break}view.lc=l<(view.lc??1)?l:damp(view.lc??l,l,4,dt);t.y+=view.lc;}
- const zm=MODE.m==='title'?1:S.camD/100,want=(W<H?5.6:5)*zm+(me.boost*.5+min(1,me.dashT*2))*min(1,zm);let d=want;for(let s=.1;s<=want+.3;s+=.1){_a2.copy(t).addScaledVector(f,-s);if(camBlocked(_a2)){d=max(.02,s-.3);break}}
+ const zm=MODE.m==='title'?1:S.camD/100,want=(MODE.m==='title'?5:W<H?9:8)*zm+(me.boost*.5+min(1,me.dashT*2))*min(1,zm);let d=want;for(let s=.1;s<=want+.3;s+=.1){_a2.copy(t).addScaledVector(f,-s);if(camBlocked(_a2)){d=max(.02,s-.3);break}}
  view.dist=d<view.dist?d:damp(view.dist,d,3.2,dt);cam.position.copy(t).addScaledVector(f,-view.dist);
  if(abs(cam.position.y)<.3)cam.position.y=cam.position.y<0||me.p.y<-.6?-.3:.3;
  if(view.shake>0){view.shake-=dt;const k=view.shake*.5;cam.position.x+=rnd(-k,k);cam.position.y+=rnd(-k,k)*.5}
- cam.up.set(0,1,0);cam.lookAt(_a3.copy(cam.position).add(f));cam.fov=damp(cam.fov,min(112,baseFov*(MODE.m==='title'?1:S.camF/100))+me.boost*9+(me.dashT>0?12:0)+me.rip*10,6,dt);cam.updateProjectionMatrix();cam.updateMatrixWorld();
+ cam.up.set(0,1,0);cam.lookAt(_a3.copy(cam.position).add(f));cam.fov=damp(cam.fov,min(112,baseFov*(MODE.m==='title'?1:S.camF/100))+me.boost*9+(me.dashT>0?12:0)+me.rip*10,6,dt);cam.updateProjectionMatrix();{const w=MODE.m!=='play'||touchMode?0:TALK?.40:!$('disc').hidden?.40:!$('msg').hidden?.26:0;view.up=damp(view.up||0,w,6,dt);if(view.up>.002){cam.projectionMatrix.elements[9]-=view.up;cam.projectionMatrixInverse.copy(cam.projectionMatrix).invert()}}cam.updateMatrixWorld();
  sq.root.visible=view.dist>.62;sq.ghost=me.camo>0?.62:view.dist<1.5?clamp(1.15-view.dist/1.7,0,.9):0}
 const camBlocked=p=>{if(iceHit(p,.3))return true;if(p.y<max(ground(p.x,p.z),blockH(p.x,p.z),blockH(p.x+.5,p.z),blockH(p.x-.5,p.z),blockH(p.x,p.z+.5),blockH(p.x,p.z-.5))+.3)return true;for(const o of SPHS)if(p.distanceTo(o.c)<o.r+.4)return true;for(const v of VOLS){if(p.distanceToSquared(v.c)>v.rad*v.rad)continue;if(v.solid(p))return true;for(const d of DIRS){_p.set(p.x+d[0]*.26,p.y+d[1]*.26,p.z+d[2]*.26);if(v.solid(_p))return true}}return false};
 
@@ -1028,7 +1037,7 @@ for(const [x,z] of [[150,268],[88,250]])lampAt(V3(x,flr(x,z)+3,z),16,[1.1,.5,.15
 // ---------- messages ----------
 let msgT=0;const msgQ=[];const toast=(a,b='',t=5.5,front)=>{if(!b&&t<2.5){pop(a);return}if(msgQ.some(m=>m[0]===a&&m[1]===b))return;if(msgQ.length>2&&!front)msgQ.shift();front?msgQ.unshift([a,b,t]):msgQ.push([a,b,t]);if(front)msgT=0};
 let popT=0;const pop=t=>{$('pop').textContent=t;$('pop').hidden=false;popT=1.5};
-function msgStep(dt){if(popT>0&&(popT-=dt)<=0)$('pop').hidden=true;msgT-=dt;if(msgT<=0){const m=msgQ.shift();if(m){$('msg').children[0].textContent=m[0];$('msg').children[1].textContent=m[1];$('msg').hidden=false;msgT=m[2]}else $('msg').hidden=true}}
+function msgStep(dt){if(popT>0&&(popT-=dt)<=0)$('pop').hidden=true;if(!$('disc').hidden)return;msgT-=dt;if(msgT<=0){const m=msgQ.shift();if(m){msgFace(m[0]);$('msg').children[0].textContent=m[0];$('msg').children[1].textContent=m[1];$('msg').hidden=false;msgT=m[2]}else $('msg').hidden=true}}
 
 // ---------- things to find ----------
 const floorIn=(v,x,y,z)=>{while(y>0&&!v.g(floor(x),y-1,floor(z)))y--;return v.wor(x,y,z)};
@@ -1854,11 +1863,22 @@ function spaceStep(dt,t){const y=cam.position.y,on=y>600;spOn=on;for(const m of 
  if(MODE.m==='play'&&!S.ended2&&inSpc()&&!RIDE)firstSpace()}
 
 // ==================== a discovery is worth a fuss ====================
-const FX={t:0,p:V3(),q:[],card:0},fxC=new Crowd(vx(v=>v.box(-2,0,0,2,0,0,['#ffffff',1]).box(0,-2,0,0,2,0,['#ffffff',1]).box(-1,-1,0,1,1,0,['#ffffff',1])).geo(.045),80,{id:0},true);
+const FX={slow:0,sc:0,t:0,p:V3(),q:[],card:0},fxC=new Crowd(vx(v=>v.box(-2,0,0,2,0,0,['#ffffff',1]).box(0,-2,0,0,2,0,['#ffffff',1]).box(-1,-1,0,1,1,0,['#ffffff',1])).geo(.045),80,{id:0},true);
 const foundFx=n=>{FX.q.push(n);hudDirty=1};
-function showFound(n){const d=DISC.find(d=>d[0]===n);FX.t=2.4;FX.card=6;FX.p.copy(me.p);SFX.found();$('discN').textContent=n;$('discF').textContent=d?d[1]:'';$('discC').textContent=`${S.found.length} of ${DISC.length} found. ${touchMode?'Tap for the log':'L opens the log'}`;$('disc').hidden=false;$('pop').hidden=true;popT=0;sq.fl2=.35;view.shake=max(view.shake,.12)}
+function showFound(n){const d=DISC.find(d=>d[0]===n);FX.t=2.4;FX.card=6.5;FX.p.copy(me.p);SFX.found();$('discN').textContent=n;$('discF').textContent=d?d[1]:'';$('discC').textContent=`${S.found.length} of ${DISC.length} found. ${touchMode?'Tap for the log':'L opens the log'}`;$('disc').hidden=false;$('pop').hidden=true;popT=0;sq.fl2=.35;view.shake=max(view.shake,.12);if(!touchMode){FX.slow=.5;screenFx()}}
 $('disc').onclick=()=>openLog();
-function foundStep(dt,t){FX.card-=dt;if(FX.q.length&&FX.card<1.5)showFound(FX.q.shift());if(FX.card<=0&&!$('disc').hidden)$('disc').hidden=true;if(FX.t<=0){if(fxC.n){fxC.begin();fxC.end()}return}FX.t-=dt;FX.p.lerp(me.p,1-exp(-9*dt));const u=1-FX.t/2.4,s=floor(u*20)/20,G=[1,.82,.25],Wt=[1,1,1],yw=view.yaw,cs=cos(yw),sn=sin(yw);fxC.begin();
+// the screen gets in on it as well: gold rays turning behind the squid, a ring that rushes outward, and confetti off the card
+const fxG=$('fx').getContext('2d'),CONF=[],CCOL=['#ff7a1f','#ffd23f','#ffffff','#7fe8ff','#ff8ad8','#9be15d'];
+function screenFx(){const c=$('fx'),k=innerWidth<720?3:4;c.width=ceil(innerWidth/k);c.height=ceil(innerHeight/k);c.hidden=false;FX.sc=0;const r=$('disc').getBoundingClientRect(),x0=r.left/k,x1=r.right/k,y=r.top/k;CONF.length=0;for(let i=0;i<110;i++){const s=i%2;CONF.push({x:mix(x0,x1,Math.random()),y:y+rnd(0,8),vx:(s?1:-1)*rnd(5,60),vy:-rnd(60,150)*(c.height/170),c:CCOL[i%6],s:i%3?2:3,w:rnd(4,10),d:rnd(0,.25)})}}
+function drawFx(dt){const c=$('fx');if(c.hidden)return;FX.sc+=dt;const t=FX.sc,W2=c.width,H2=c.height,g=fxG;g.clearRect(0,0,W2,H2);if(t>3.4||MODE.m!=='play'){c.hidden=true;return}
+ _th.copy(me.p).project(cam);const cx=(_th.x*.5+.5)*W2,cy=clamp(-_th.y*.5+.5,.1,.9)*H2,R=hypot(W2,H2)*.62,st=floor(t*12)/12;
+ // sixteen rays, stepped like sprite frames; every other cell of pixels is left open so you still see the game
+ if(t<2.2){const grow=min(1,t*3.2),al=t<1.5?1:1-(t-1.5)/.7;g.fillStyle='#ffd23f';g.globalAlpha=.34*al;for(let i=0;i<16;i+=2){const a=i/16*TAU+st*.35,b=a+TAU/22;g.beginPath();g.moveTo(cx+cos(a+.09)*22,cy+sin(a+.09)*22);g.lineTo(cx+cos(a)*R*grow,cy+sin(a)*R*grow);g.lineTo(cx+cos(b)*R*grow,cy+sin(b)*R*grow);g.fill()}g.globalAlpha=1}
+ for(const [t0,col,w] of [[0,'#ffffff',4],[.14,'#ff7a1f',3],[.28,'#ffd23f',2]]){const u=(t-t0)/.75;if(u<=0||u>=1)continue;const r=R*.9*(1-(1-u)**2),n=max(28,floor(r*1.1));g.fillStyle=col;for(let i=0;i<n;i++){const a=i/n*TAU;g.fillRect(round(cx+cos(a)*r),round(cy+sin(a)*r),w,w)}}
+ for(const p of CONF){if(t<p.d)continue;p.vy+=170*dt*(H2/170);p.vx*=exp(-.9*dt);p.x+=p.vx*dt;p.y+=p.vy*dt;const f=abs(sin(t*p.w));g.fillStyle=p.c;g.fillRect(round(p.x),round(p.y),p.s,max(1,round(p.s*f*1.4)))}
+ // the card bounces in over a handful of frames
+ const e=t<.32?[34,14,-10,-4][min(3,floor(t/.08))]:0;$('disc').style.marginBottom=-e+'px'}
+function foundStep(dt,t){drawFx(dt);if(TALK){$('fx').hidden=true;return}FX.card-=dt;if(FX.q.length&&FX.card<1.5)showFound(FX.q.shift());if(FX.card<=0&&!$('disc').hidden)$('disc').hidden=true;if(FX.t<=0){if(fxC.n){fxC.begin();fxC.end()}return}FX.t-=dt;FX.p.lerp(me.p,1-exp(-9*dt));const u=1-FX.t/2.4,s=floor(u*20)/20,G=[1,.82,.25],Wt=[1,1,1],yw=view.yaw,cs=cos(yw),sn=sin(yw);fxC.begin();
  // two rings of stars burst outward, a third spirals up around you
  if(s<.55)for(let i=0;i<20;i++){const a=i/20*TAU,r=1+s*11;fxC.put(FX.p.x+cos(a)*r,FX.p.y,FX.p.z+sin(a)*r,yw,0,2.4*(1-s*1.7),i%2?G:Wt)}if(s<.5)for(let i=0;i<16;i++){const a=i/16*TAU,r=.9+s*6.5,k=cos(a)*r;fxC.put(FX.p.x+cs*k,FX.p.y+sin(a)*r,FX.p.z-sn*k,yw,0,2*(1-s*1.9),i%2?Wt:G)}
  for(let i=0;i<26;i++){const v=i/26,a=v*TAU*2+t*5,h=-1.3+v*3.4;if(v<u*2.2&&u<.92)fxC.put(FX.p.x+cos(a)*(1.35-v*.5),FX.p.y+h,FX.p.z+sin(a)*(1.35-v*.5),yw,0,(1-v*.4)*1.2,i%3?G:Wt)}fxC.end()}
@@ -2019,10 +2039,14 @@ function setArr(k,p,label){const d=arrows[k];if(!p){d.hidden=true;return}const d
 const richP=V3(166,-50,40);function goals(){let g='',mp=null,ml='';if(inSpc()){const [a,b,c]=spGoal();return{g:a,mp:b,ml:c,sp:null,sl:''}}if(!S.wings){if(free())g=touchMode?'Open the shop and take the Wings':'Open the shop (E) and take the Wings';else if(S.shells>=wingCost()){g=touchMode?'Open the shop and buy the Wings':'Open the shop (E) and buy the Wings'}else{g=`Shells for the Wings: ${S.shells} of ${wingCost()}`;if(!S.chest){mp=chest.p;ml='Wreck'}else if(me.p.distanceTo(richP)>45){mp=richP;ml='Trench'}}const q=seaGoal();if(q){g=q[0]+'\n'+g;mp=q[1];ml=q[2]}}
  else if(!S.ended){g='Swim up and burst out of the water';mp=_a3.set(me.p.x,3,me.p.z);ml='Surface'}else{const o=SOBJ[S.sky];if(o){g=o[0]+(S.sky===4?`: ${S.parts.length} of 3`:S.sky===5?`: ${S.beac.length} of 3`:'');if(flying()){mp=o[1]();ml=o[2]}else g+=`\nDiscoveries: ${S.found.length} of ${DISC.length}`}else if(!S.suit)g=S.coins>=SUIT||free()?'Open the shop and take the astronaut suit':`Coins for the astronaut suit: ${S.coins.toLocaleString('en-US')} of 10,000`;else if(lidOn()){const q=lidGoal();g=q[0];if(flying()){mp=q[1];ml=q[2]}}else if(!S.rk&&!S.ended2){g='Start the rocket at the Sky Station';if(flying())mp=PAD;ml='Rocket'}else if(S.sp<8){g=S.ended2?`Back up in space: ${spGoal()[0].toLowerCase().replace('fcb','FCB').replace('squidonia','Squidonia').replace('squidtopia','Squidtopia').replace('moon','Moon')}`:'Fly up until the sky runs out';mp=_a3.set(me.p.x,740,me.p.z);ml='Space'}else g=`Discoveries: ${S.found.length} of ${DISC.length}`}if(flying())return{g,mp,ml,sp:null,sl:''};
  let sp=null,sl='';if(S.quest===1){sp=conchP;sl='Grand shell';g+='\nFind Shelly a grand shell in the wreck'}else if(S.quest===2){sp=shelly.position;sl='Shelly';g+='\nBring the shell to Shelly'}else if(S.quest===0){sp=shelly.position;sl='Shelly'}return{g,mp,ml,sp,sl}}
-function hud(dt){const G=goals();miniStep(dt,G);if(MODE.m==='play'){setArr('main',G.mp&&_a4.copy(G.mp),G.ml);setArr('side',G.sp,G.sl);
+// camouflage: how long you stay hidden, then how long until you can hide again
+let camoW=0,camoMax=1;function camoHud(){const on=me.camo>0,cd=me.camoCd,b=$('touch').querySelector('[data-k=camo]'),n=b.lastElementChild;
+ if(on||cd>0){const v=on?me.camo:cd;if(!camoW||camoW===3||on!==(camoW===1))camoMax=v;camoW=on?1:2;$('camoRow').hidden=$('camoT').hidden=false;$('camoB').firstChild.style.width=(on?v/camoMax:1-v/camoMax)*100+'%';$('camoN').textContent=`${Math.ceil(v)} s`;$('camoT').textContent=on?'Hidden':'Camouflage recharging';b.classList.toggle('cd',!on);b.classList.toggle('on',on);n.textContent=Math.ceil(v)}
+ else if(camoW&&camoW!==3){camoW=3;camoRd=U.uTc.value+2;$('camoRow').hidden=true;$('camoT').textContent='Camouflage ready, press C';b.classList.remove('cd','on');n.textContent='';tone(660,.09,'triangle',.08);tone(990,.16,'triangle',.08,0,.08)}else if(camoW===3&&U.uTc.value>camoRd){camoW=0;$('camoT').hidden=true}}
+let camoRd=0;function hud(dt){const G=goals();miniStep(dt,G);if(MODE.m==='play'){setArr('main',G.mp&&_a4.copy(G.mp),G.ml);setArr('side',G.sp,G.sl);
   const sn=up('sonar');const cl=sn&&!flying()?CLAMS.filter(c=>!S.clams.includes(c.i)).sort((a,b)=>a.p.distanceToSquared(me.p)-b.p.distanceToSquared(me.p)):[];setArr('so1',cl[0]&&cl[0].p);setArr('so2',cl[1]&&cl[1].p);let np=null;if(sn>1){let bd=1e9;DISC.forEach((d,i)=>{if(!!d.sky===flying()&&!!d.spc===inSpc()&&!S.found.includes(d[0])){const p=discPos[i](),q=p.distanceTo(me.p);if(q<bd){bd=q;np=p}}})}setArr('so3',np)}
  hudT-=dt;if(hudT>0&&!hudDirty)return;hudT=.1;hudDirty=0;const sky=flying();if(sky!==hudSky){hudSky=sky;icon('icS',['.........','.........','.........','.........','.........','.........','.........','.........','.........'],{});$('icS').width=9;icon('icS',...(sky?IC.c:IC.s));const gb=$('touch').querySelector('[data-k=glow]');gb.setAttribute('aria-label',sky?'Gust':'Glow');bIcon('glow',sky?'gust':'glow')}$('nS').textContent=S[sky?'coins':'shells'].toLocaleString('en-US');$('nP').textContent=S.pearls;$('hp').firstChild.style.width=clamp(me.hp/maxHp())*100+'%';$('hpT').textContent=`${Math.ceil(max(0,me.hp))}/${maxHp()}`;$('ink').firstChild.style.width=clamp(me.ink/maxInk())*100+'%';$('depth').textContent=me.p.y>4?altT(me.p.y):`${max(0,round(-me.p.y))} m`;
- const m=floor(S.time*1440/10)*10;$('clock').textContent=`${floor(m/60)}:${String(m%60).padStart(2,'0')}`;$('goal').textContent=G.g;$('hurt').hidden=!(me.flT>0)}
+ const m=floor(S.time*1440/10)*10;$('clock').textContent=`${floor(m/60)}:${String(m%60).padStart(2,'0')}`;$('goal').textContent=G.g;camoHud();$('hurt').hidden=!(me.flT>0)}
 // ==================== the discovery log ====================
 for(const r of ROAM)r.c.getPointAt(r.u,r.m.position);for(const j of [...SJEL,...SPR])j.P=j.P||V3(j[0],j[1],j[2]);for(const h of HUNT)h.m.position.copy(h.p);const LOGA=DISC.map((d,i)=>d[0]==='The black hole'?LAY.length-1:d[0]==='Warm air'?0:d.sky?layI(discPos[i]().y):zoneAt(discPos[i]().x,discPos[i]().z));let logTab=0;
 function drawLog(){const L=$('logL');L.textContent='';[...$('logT').children].forEach((b,i)=>b.setAttribute('aria-pressed',i===logTab));if(logTab===3){drawCase();return}const mine=DISC.map((d,i)=>[d,LOGA[i]]).filter(([d])=>(d.spc?2:d.sky?1:0)===logTab),have=mine.filter(([d])=>S.found.includes(d[0])).length;$('logC').textContent=`${S.found.length} of ${DISC.length} found. ${have} of ${mine.length} here.${up('sonar')>1?'':' Sonar level 2 points to the nearest one'}`;
@@ -2031,7 +2055,7 @@ function drawLog(){const L=$('logL');L.textContent='';[...$('logT').children].fo
 const openLog=()=>{if(MODE.m!=='play'&&MODE.m!=='set'||TALK)return;if(MODE.m==='set')$('set').hidden=true;MODE.m='log';unlock();dropKeys();logTab=inSpc()?2:flying()?1:0;$('log').hidden=false;$('hud').hidden=true;$('touch').hidden=true;$('logX').textContent=touchMode?'Close':'Close (L)';drawLog();$('logX').focus({preventScroll:true})};
 const closeLog=()=>{MODE.m='play';$('log').hidden=true;$('hud').hidden=false;$('touch').hidden=!touchMode;cv.focus({preventScroll:true});lock()};$('logX').onclick=closeLog;$('logB').onclick=openLog;
 // ==================== talking: a portrait, a name, and words that type themselves out ====================
-const FACE={};const face=(n,f)=>FACE[n]=f;const fg=$('talkP').getContext('2d');const rc=(x,y,w,h,c)=>{fg.fillStyle=c;fg.fillRect(x,y,w,h)};
+const FACE={};const face=(n,f)=>FACE[n]=f;let fg=$('talkP').getContext('2d');const rc=(x,y,w,h,c)=>{fg.fillStyle=c;fg.fillRect(x,y,w,h)};
 const fSquid=(c,d,extra)=>()=>{for(let y=0;y<12;y++){const w=y<9?round(3+4.4*sin((y+1)/12*PI*.72)):7;rc(8-w,y+1,w*2,1,y%4===3?d:c)}rc(4,3,2,4,d);for(let i=0;i<5;i++)rc(2+i*3,13,2,3,i%2?d:c);rc(3,8,4,4,'#ffffff');rc(9,8,4,4,'#ffffff');rc(5,9,2,3,'#12121a');rc(10,9,2,3,'#12121a');extra&&extra()};
 const topHat=()=>{rc(3,2,10,1,'#1c1c26');rc(5,-1,6,3,'#1c1c26')},specs=()=>{rc(2,7,5,1,'#22242e');rc(9,7,5,1,'#22242e');rc(7,9,2,1,'#22242e')},beard=()=>{for(let i=0;i<5;i++)rc(4+i*2,12,1,4-(i%2),'#ffffff')},gogg=()=>{rc(2,5,12,2,'#6b4420');rc(3,4,4,3,'#9ff0ff');rc(9,4,4,3,'#9ff0ff')};
 face('Pilot Squidley',fSquid('#ff9ed0','#e070a8',gogg));face('Scout Pip',fSquid('#ff6fae','#d84a8a'));face('Elder Calamaro',fSquid('#cfd6e4','#a4aec4',()=>{topHat();beard()}));face('Commander Calamaro',fSquid('#cfd6e4','#a4aec4',()=>{topHat();rc(6,1,4,1,'#ffd23f');beard()}));face('Mom',fSquid('#ff8fc0','#d8689a',()=>{rc(10,0,4,4,'#ffd23f');rc(11,1,2,2,'#ff7a1f')}));face('Dad',fSquid('#25c2b0','#1a9486',()=>{topHat();rc(5,12,6,1,'#1c1c26')}));face('Inky',fSquid('#ff7a1f','#d85a10',()=>{rc(6,-1,4,3,'#7fe8ff');rc(7,-2,2,1,'#ffffff')}));face('Elder of Squidonia',fSquid('#ffcf33','#d89a1a',()=>{rc(3,0,10,1,'#fff6c0');beard()}));for(const [n,c,d] of [['Cadet Dot','#7fe8ff','#4fb0d0'],['Cadet Bloop','#b48aff','#8a62d0'],['Cadet Squiggle','#9be15d','#6fb03a']])face(n,fSquid(c,d,()=>rc(3,1,10,2,'#2f6fd0')));
@@ -2043,9 +2067,11 @@ face('Walter the walrus',()=>{rc(1,2,14,13,'#8a5a48');rc(3,7,10,5,'#c89a84');rc(
 face('Mochi',()=>{rc(3,0,3,7,'#ffffff');rc(10,0,3,7,'#ffffff');rc(4,1,1,5,'#ffb8c8');rc(11,1,1,5,'#ffb8c8');rc(2,6,12,9,'#ffffff');rc(4,8,2,3,'#12121a');rc(10,8,2,3,'#12121a');rc(7,11,2,1,'#ff8aa0');rc(3,12,2,1,'#ffc8d4');rc(11,12,2,1,'#ffc8d4')});
 face('Nimbus the sheepdog',()=>{rc(2,2,12,12,'#f4f0e8');rc(1,3,3,8,'#5a5e70');rc(12,3,3,8,'#5a5e70');rc(4,2,8,3,'#5a5e70');rc(4,7,3,1,'#12121a');rc(9,7,3,1,'#12121a');rc(6,9,4,2,'#12121a');rc(7,12,2,3,'#ff8aa0');rc(3,14,10,2,'#e63946')});
 const ITEMF=()=>{rc(7,1,2,14,'#ffd23f');rc(1,7,14,2,'#ffd23f');rc(4,4,8,8,'#ffd23f');rc(6,6,4,4,'#ffffff')};
+// draws whoever is speaking; the small panel only gets a portrait when it is a person
+const drawFace=(n,c)=>{const o=fg;fg=c;fg.clearRect(0,0,16,20);fg.save();fg.translate(0,3);(FACE[n]||ITEMF)();fg.restore();fg=o};const msgFace=n=>{const f=!!FACE[n];$('msg').classList.toggle('face',f);if(f)drawFace(n,$('msg').lastElementChild.getContext('2d'))};
 let TALK=null;const talk=(L,cb)=>{if(!L.length){cb&&cb();return}if(TALK){TALK.L.push(...L);if(cb){const o=TALK.cb;TALK.cb=()=>{o&&o();cb()}}return}TALK={L:L.slice(),i:-1,n:0,cb,t:0};me.boost=0;me.dashT=0;dropKeys();document.body.classList.add('talking');$('talk').hidden=false;talkNext()};
 const VOICE={'Old Tuck':150,'Agent K':190,'Agent J':230,'Director':110,'Walter the walrus':130,'Mochi':620,'Shelly':480,'Inky':640,'Mom':430,'Dad':220,'Scout Pip':560,'Professor Octavia':390};
-function talkNext(){const T0=TALK;if(!T0||T0.t<.12&&T0.i>=0)return;if(T0.i>=0&&T0.n<T0.L[T0.i][1].length){T0.n=T0.L[T0.i][1].length;$('talkT').textContent=T0.L[T0.i][1];return}T0.i++;T0.n=0;T0.t=0;if(T0.i>=T0.L.length){TALK=null;$('talk').hidden=true;document.body.classList.remove('talking');me.inv=max(me.inv,1.6);tlk=max(tlk,12);T0.cb&&T0.cb();cv.focus({preventScroll:true});return}const [n]=T0.L[T0.i];$('talkN').textContent=n;$('talkT').textContent='';fg.clearRect(0,0,16,20);fg.save();fg.translate(0,3);(FACE[n]||ITEMF)();fg.restore();$('talkH').textContent=touchMode?'Tap to go on':'Space to go on'}
+function talkNext(){const T0=TALK;if(!T0||T0.t<.12&&T0.i>=0)return;if(T0.i>=0&&T0.n<T0.L[T0.i][1].length){T0.n=T0.L[T0.i][1].length;$('talkT').textContent=T0.L[T0.i][1];return}T0.i++;T0.n=0;T0.t=0;if(T0.i>=T0.L.length){TALK=null;$('talk').hidden=true;document.body.classList.remove('talking');me.inv=max(me.inv,1.6);me.quiet=me.inv;tlk=max(tlk,12);T0.cb&&T0.cb();cv.focus({preventScroll:true});return}const [n]=T0.L[T0.i];$('talkN').textContent=n;$('talkT').textContent='';drawFace(n,fg);$('talkH').textContent=touchMode?'Tap to go on':'Space to go on'}
 function talkStep(dt){if(!TALK)return;TALK.t+=dt;const s=TALK.L[TALK.i][1],a=floor(TALK.n);TALK.n=min(s.length,TALK.n+dt*46);const b=floor(TALK.n);if(b>a){$('talkT').textContent=s.slice(0,b);if(b%3===0&&/\w/.test(s[b-1])){const f=VOICE[TALK.L[TALK.i][0]]||340;tone(f*(1+((s.charCodeAt(b-1)*7)%9-4)*.035),.045,'square',.028)}}}
 $('talk').addEventListener('pointerdown',e=>{e.stopPropagation();e.preventDefault();talkNext()});
 // a word with the camera: the squid turns to look at whoever is talking
@@ -2111,7 +2137,8 @@ function storyTick(dt,t){talkStep(dt);caseStep(dt,t);tipStep(dt);const near=wal&
  if(me.lookY!=null&&TALK){view.yaw+=angD(view.yaw,me.lookY)*(1-exp(-4*dt));if(!TALK)me.lookY=null}else me.lookY=null;
  npcT-=dt;if(npcT<=0){npcT=.12;npcC=MODE.m==='play'&&!TALK&&!RIDE&&!KR.g?npcFind():null;const r=!npcC&&S.sky>=6&&!TALK&&!RIDE&&me.p.y<712&&_a4.copy(PAD).setY(PAD.y+5).distanceTo(me.p)<11;const e=$('ask');e.hidden=!npcC&&!r;me.pad=r;if(!e.hidden)e.textContent=touchMode?(npcC?'Tap the big button to talk':'Tap the big button to launch'):npcC?`F to talk to ${npcC.n}`:'F to start the rocket'}}
 // what a whack does when somebody is listening
-const storyWhack=()=>{_a4.copy(me.p).addScaledVector(view.f,1.1);if(me.p.y>4&&(lidWhack(_a4)||inSpc()&&flagWhack(_a4)))return true;if(me.pad){launch();return true}if(npcC&&!ALLH().some(h=>h.m.visible&&h.st!=='stun'&&(h.raid||h.st==='chase')&&h.p.distanceTo(_a4)<1.9+h.d.r)&&npcTalk(npcC)){npcC=null;$('ask').hidden=true;return true}if(S.sp===2&&S.mo===1&&inSpc())for(const j of MJ)if(!j.lit&&j.p.distanceTo(_a1.copy(me.p).addScaledVector(view.f,1.1))<4){j.lit=1;S.mj=(S.mj|0)+1;SFX.mallet(2+S.mj*2);puff(j.p,30,{t:2,c:['#ffd6ff','#ffffff'],size:.4,s:6});if(S.mj>=3){S.mo=2;talk([['Mochi','There. Three jellies, wide awake and extremely offended. Look, the far side is lit up like a birthday cake. Go on.']])}else pop(`${3-S.mj} more to wake`);store();return true}return false};
+// the divers in the workshop are easy to hit: anything within a good arm's reach counts, whichever way you face
+const RAIDR=6;const storyWhack=()=>{if(S.raid===1){const h=RAID.filter(h=>!h.kod&&h.p.distanceTo(me.p)<RAIDR).sort((a,b)=>a.p.distanceToSquared(me.p)-b.p.distanceToSquared(me.p))[0];if(h){raidHit(h);return true}}_a4.copy(me.p).addScaledVector(view.f,1.1);if(me.p.y>4&&(lidWhack(_a4)||inSpc()&&flagWhack(_a4)))return true;if(me.pad){launch();return true}if(npcC&&!ALLH().some(h=>h.m.visible&&h.st!=='stun'&&(h.raid||h.st==='chase')&&h.p.distanceTo(_a4)<1.9+h.d.r)&&npcTalk(npcC)){npcC=null;$('ask').hidden=true;return true}if(S.sp===2&&S.mo===1&&inSpc())for(const j of MJ)if(!j.lit&&j.p.distanceTo(_a1.copy(me.p).addScaledVector(view.f,1.1))<4){j.lit=1;S.mj=(S.mj|0)+1;SFX.mallet(2+S.mj*2);puff(j.p,30,{t:2,c:['#ffd6ff','#ffffff'],size:.4,s:6});if(S.mj>=3){S.mo=2;talk([['Mochi','There. Three jellies, wide awake and extremely offended. Look, the far side is lit up like a birthday cake. Go on.']])}else pop(`${3-S.mj} more to wake`);store();return true}return false};
 const seaGoal=()=>{if(S.raid===1){const h=RAID.filter(h=>!h.kod).sort((a,b)=>a.p.distanceToSquared(me.p)-b.p.distanceToSquared(me.p))[0];return[`Whack the FCB divers out of the workshop: ${RAID.filter(h=>h.kod).length} of 3`,h&&h.p,'Diver']}const q=Q1[S.q1];return q&&S.q1<4?[q[0]+(S.q1===2?`: ${S.q1p.length} of 3`:''),q[1](),q[2]]:null};
 
 // ==================== the mystery: what you know so far ====================
@@ -2200,7 +2227,7 @@ function pickLights(){litT-=1;if(litT>0)return;litT=12;const c=LAMPS.filter(l=>l
 lampAt(V3(PL.volc[0],blockH(PL.volc[0],PL.volc[1])+3,PL.volc[1]),20,[1,.45,.12],()=>true);lampAt(V3(chest.p.x,chest.p.y+2,chest.p.z),7,[1,.8,.35],()=>true);for(const [x,y,z] of [[19,7,20],[25,8,24],[36,7,21]])lampAt(cave.wor(x,y,z),9,[.45,.85,1],()=>true);lampAt(conchP.clone().add(V3(0,1.4,0)),6,[1,.86,.78],()=>S.quest<2);
 function sky(){const a=(S.time-.25)*TAU,y=sin(a);U.uSun.value.set(cos(a),y,.32).normalize();U.uDay.value=ss(-.18,.22,y)}
 let ready=false,last=0,tAcc=0;
-function update(dt){const t=U.uTc.value+=dt;U.uT.value=floor(t*10)/10;
+function update(dt){if(FX.slow>0&&MODE.m==='play'){FX.slow-=dt;dt*=.4}const t=U.uTc.value+=dt;U.uT.value=floor(t*10)/10;
  if(MODE.m==='shop'){preview(dt);return}
  if(MODE.m==='set'||MODE.m==='log'){moveCam(dt);U.uCam.value.copy(cam.position);chunkCull(cam.position);surf.position.set(cam.position.x,0,cam.position.z);return}
  S.time=(S.time+dt/1200)%1;sky();edgeT=max(0,edgeT-dt);
@@ -2210,7 +2237,7 @@ function update(dt){const t=U.uTc.value+=dt;U.uT.value=floor(t*10)/10;
  else{movePlayer(dt);moveCam(dt);foundStep(dt,t);storyTick(dt,t);if(S.wings&&!S.ended&&me.p.y>1.5)firstFlight();
   me.inv=max(0,me.inv-dt);me.flT=max(0,(me.flT||0)-dt);me.hurtT-=dt;me.camo=max(0,me.camo-dt);me.camoCd=max(0,me.camoCd-dt);if(up('shield')&&me.shieldT>0){me.shieldT-=dt;if(me.shieldT<=0)SFX.shield()}inkCloud.t-=dt;
   if(me.hurtT<=0&&me.hp<maxHp())me.hp=min(maxHp(),me.hp+dt*.14*(1+.8*up('regen')));
-  sq.fl2=max(0,(sq.fl2||0)-dt);sq.flash=sq.fl2>0?.6:me.inv>0&&me.inv<1.3&&floor(me.inv*12)%2?.75:0;questStep(dt,t);if(!TALK){discStep(dt);msgStep(dt)}}
+  sq.fl2=max(0,(sq.fl2||0)-dt);sq.flash=sq.fl2>0?.6:(me.quiet=(me.quiet||0)-dt)<=0&&me.inv>0&&me.inv<1.3&&floor(me.inv*12)%2?.75:0;questStep(dt,t);if(!TALK){discStep(dt);msgStep(dt)}}
  wbStep(dt);shield3(t);bioStep(dt);me.glowA=damp(me.glowA,me.glow?1:0,6,dt);U.uLamp.value=me.glowA<.05||KR.fl>0?0:me.glowA*(9+5*up('lamp'));U.uSq.value.copy(me.p);U.uCam.value.copy(cam.position);
  if(!seaOff){shellStep(dt,t);clamStep(dt,t)}huntStep(dt,t);lifeStep(dt,t);skyStep(dt,t);partStep(dt);refreshScatter(cam.position);chunkCull(cam.position);shaftsAt(cam.position);pickLights();surf.position.set(cam.position.x,0,cam.position.z);
  if(MODE.m!=='title'){hud(dt);tagStep(dt);savT+=dt;if(savT>5){savT=0;if(MODE.m==='play')save()}}}
@@ -2220,7 +2247,7 @@ const render=()=>{if(MODE.m!=='shop')drawView(RT,scene,cam,null,0)};
 function loop(n){requestAnimationFrame(loop);const dt=min(.05,(n-last)/1000||.016);last=n;if(window.__hold)return;update(dt);render()}
 resize();sky();reSquid();syncSet();me.hp=S.hp>0?min(S.hp,maxHp()):maxHp();me.ink=maxInk();ready=true;$('start').textContent=touchMode?'Tap to dive':'Click or press any key to dive';
 // small debug handle, handy in the console: squid.S is the save, squid.me the player
-window.squid={RAID,BAR,FLAG,CLUES,clue,sidP,lidOn,sailP,bubP,piano,talk,talkNext,get TALK(){return TALK},NPC,npcTalk,Q1P,TUCK,octo,MOCHI,PAD,get RIDE(){return RIDE},launch,DOGP,rowb,MJ,foundFx,openLog,closeLog,LOGA,WB,MOON,CALA,EUR,HOME,PLUG,RIVS,CAD,FAM,SP3,P3,chartP,city,spGoal,NSKY,spcObj,LAKE,SQ,get trk(){return trk},trackAt,FX,wdC,pilotP:()=>squidley.position,SKH,HOOP,COIN,LAY,JETS,LIFT,CLOUDS,CLI,ISL,meadow,castle,templeS,nest,cmd,ssf,wst,caps,EYE,RB,SHEEP,BAL,SPR,SJEL,FLK,PARTS,BEC,pipP,bluP,station,calP,STK,flak,strikeAt,layI,updraft,startAct,goals,NSEA,CRW,CHK,surf,TAGS,tagScan,WALK,eels,combs,KR,BIO,TH,ROAM,LAMPS,zoneAt,grotto,tube,hollow,temple,linA,linB,inVol,isLava,iceAt,wal,blob,octo,skel,gong,disco,VOLS,U,get S(){return S},discPos,sq,CR,SCH,me,view,MODE,CLAMS,HUNT,SH,DISC,K,IN,cam,TH,chest,conchP,shelly,piano,wreck,cave,rip:ripS,roamP,jet,update,render,whack,dash,camo,glow,openShop,closeShop,hurt,ground,blockH,PL,gl,refreshScatter,respawn,cv,cat:()=>S};
+window.squid={toastT:(a,b)=>{msgQ.length=0;msgT=0;toast(a,b,8,1)},RAID,BAR,FLAG,CLUES,clue,sidP,lidOn,sailP,bubP,piano,talk,talkNext,get TALK(){return TALK},NPC,npcTalk,Q1P,TUCK,octo,MOCHI,PAD,get RIDE(){return RIDE},launch,DOGP,rowb,MJ,foundFx,openLog,closeLog,LOGA,WB,MOON,CALA,EUR,HOME,PLUG,RIVS,CAD,FAM,SP3,P3,chartP,city,spGoal,NSKY,spcObj,LAKE,SQ,get trk(){return trk},trackAt,FX,wdC,pilotP:()=>squidley.position,SKH,HOOP,COIN,LAY,JETS,LIFT,CLOUDS,CLI,ISL,meadow,castle,templeS,nest,cmd,ssf,wst,caps,EYE,RB,SHEEP,BAL,SPR,SJEL,FLK,PARTS,BEC,pipP,bluP,station,calP,STK,flak,strikeAt,layI,updraft,startAct,goals,NSEA,CRW,CHK,surf,TAGS,tagScan,WALK,eels,combs,KR,BIO,TH,ROAM,LAMPS,zoneAt,grotto,tube,hollow,temple,linA,linB,inVol,isLava,iceAt,wal,blob,octo,skel,gong,disco,VOLS,U,get S(){return S},discPos,sq,CR,SCH,me,view,MODE,CLAMS,HUNT,SH,DISC,K,IN,cam,TH,chest,conchP,shelly,piano,wreck,cave,rip:ripS,roamP,jet,update,render,whack,dash,camo,glow,openShop,closeShop,hurt,ground,blockH,PL,gl,refreshScatter,respawn,cv,cat:()=>S};
 requestAnimationFrame(loop);
 </script>
 </body>
