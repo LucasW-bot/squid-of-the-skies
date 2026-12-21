@@ -63,6 +63,8 @@ input[type=range]{flex:1;min-width:120px;height:44px;accent-color:var(--orange);
 #keys{display:grid;grid-template-columns:128px minmax(0,1fr);gap:8px 16px;color:var(--pale)}#keys b{color:var(--white)}
 #act{position:fixed;inset:0;display:grid;align-content:end;justify-items:center;gap:16px;text-align:center;padding:0 16px calc(var(--b) + 48px);pointer-events:none}#act button{pointer-events:auto}
 #act p{font-size:32px;font-weight:400}
+.mapbox{overflow-x:auto;overflow-y:hidden;touch-action:pan-x pan-y;border-radius:4px}.mapw{position:relative;min-width:720px;overflow:hidden}.mapw canvas{width:100%;display:block;image-rendering:pixelated}
+.mapw span{position:absolute;left:0;top:0;white-space:nowrap;line-height:22px;pointer-events:none}.mb{font-size:24px;color:var(--orange)}.mt{z-index:2;background:var(--navy)}
 .it.one{grid-template-columns:minmax(0,1fr)!important}
 @media(max-width:720px){.top{gap:8px}.top .cash{order:3;width:100%}.row>label:has(+button){width:100%}.cols{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);gap:16px}.side{grid-template-columns:112px minmax(0,1fr)}#prev{max-height:none}.it,.it.two{grid-template-columns:minmax(0,1fr) 128px}.two>div:last-child{grid-template-columns:minmax(0,1fr)}#tl{width:152px}
  #goal{top:auto;left:var(--l);transform:none;text-align:left;top:calc(var(--t) + 96px);width:calc(100vw - 208px)}#msg{width:auto;right:var(--r);bottom:auto;top:calc(var(--t) + 168px)}}
@@ -311,7 +313,7 @@ const hadW=(x,z)=>max((1-ss(14,44,abs(x-478-sin(z*.02)*8)))*ss(-90,-40,z)*(1-ss(
 const CONES=[[118,214,31,42],[182,256,26,34],[158,186,17,20],[205,205,14,15]];
 const bl=(x,z,p,a,b)=>1-ss(a,b,hypot(x-p[0],z-p[1]));
 const trT=(x,z)=>(x-120)*.85+(z-40)*.5;
-const zoneAt=(x,z)=>{if(hadW(x,z)>.35)return'hadal';for(const [k,a,b] of NEWZ)if(bl(x,z,PL[k],a,b)>.5)return k;const s=bl(x,z,[-155,-65],50,100),k=bl(x,z,PL.kelp,55,85),w=bl(x,z,PL.wreck,40,75),t=ss(-14,6,trT(x,z));const m=max(s,k,w,t,.35);return m===t?'trench':m===w?'wreck':m===k?'kelp':m===s?'shallows':'open'};
+const zoneAt=(x,z)=>{if(hadW(x,z)>.35)return'hadal';for(const [k,a,b] of NEWZ)if(bl(x,z,PL[k],a,b)>.5)return k;const s=bl(x,z,[-155,-65],50,100),k=max(bl(x,z,PL.kelp,55,85),bl(x,z,[-28,148],40,66)),w=bl(x,z,PL.wreck,40,75),t=ss(-14,6,trT(x,z));const m=max(s,k,w,t,.35);return m===t?'trench':m===w?'wreck':m===k?'kelp':m===s?'shallows':'open'};
 function depthRaw(x,z){let d=29,n=(vn(x*.045+9,z*.045)*.65+vn(x*.12,z*.12+40)*.35-.5)*2,na=4.5;
  const s=bl(x,z,[-155,-65],45,108);d=mix(d,9,s);na=mix(na,2.6,s);d=mix(d,23,bl(x,z,PL.kelp,48,90));d=mix(d,34,bl(x,z,PL.wreck,30,70));
  const t=trT(x,z)+vn(x*.05,z*.05+7)*9-4;d+=13*ss(-7,3,t)+18*ss(15,22,t)+24*ss(37,46,t);
@@ -1202,14 +1204,32 @@ const MC=16,MW=Math.ceil(NX*CS/MC),MH=Math.ceil(NZ*CS/MC);let mapT=0;
 function drawMap(c){c.width=NX>>1;c.height=NZ>>1;const g=c.getContext('2d'),im=g.createImageData(c.width,c.height),d=im.data,sn=S.seen||'',C={reef:'#5fd0c0',frost:'#dff0ff',ruins:'#cfc08a',rift:'#a8442a',garden:'#a05ad0',kelp:'#4f9a4a',wreck:'#b08a5a',grotto:'#8a80b8'};
  for(let y=0;y<c.height;y++)for(let x=0;x<c.width;x++){const o=(y*c.width+x)*4,wx=OX+x*4+2,wz=OZ+y*4+2,h=HG[(y*2)*NX+x*2];let r;if(sn[floor((wz-OZ)/MC)*MW+floor((wx-OX)/MC)]!=='1')r=(x+y)%4===0?[.09,.2,.36]:[.05,.12,.24];else if(h>.5)r=hx(h>1.6?'#6fbb47':'#f3dfa2');else{const q=clamp(-h/250),k=C[zoneAt(wx,wz)];r=q<.12?hx('#7fdcf0'):q<.22?hx('#3f9fe0'):q<.42?hx('#2a62b8'):q<.62?hx('#22408a'):hx('#161c48');if(k){const e=hx(k);r=r.map((v,i)=>mix(v,e[i],.5))}if(isLava(wx,wz))r=[1,.6,.15]}d[o]=r[0]*255;d[o+1]=r[1]*255;d[o+2]=r[2]*255;d[o+3]=255}
  g.putImageData(im,0,0);const dot=(p,k,s)=>{const x=round((p.x-OX)/4),y=round((p.z-OZ)/4);g.fillStyle='#06142b';g.fillRect(x-s-1,y-s-1,s*2+3,s*2+3);g.fillStyle=k;g.fillRect(x-s,y-s,s*2+1,s*2+1)};
- DISC.forEach((q,i)=>{if(S.found.includes(q[0])){const p=discPos[i]();if(p.y>-800)dot(p,'#ffffff',1)}});dot(me.p,'#ff7a1f',3)}
+ for(const f of mapFinds())dot(f.p,'#ffffff',1);dot(me.p,'#ff7a1f',3)}
+// finds you have logged, with where they are right now
+const mapFinds=()=>DISC.map((q,i)=>S.found.includes(q[0])?{n:q[0],p:discPos[i]().clone()}:null).filter(f=>f&&f.p.y>-800&&!Object.values(BIO).some(b=>b[0]===f.n));
+const BPOS={shallows:[-172,-46],open:[14,8],kelp:[-58,112],wreck:[55,-70],trench:[196,30],reef:[-70,-238],frost:[305,-240],ruins:[-150,225],rift:[150,232],grotto:[215,-95],abyss:[365,30],garden:[300,165],hadal:[478,118]};
+const seenBiomes=()=>{const s=S.seen||'',o=new Set();for(let j=0;j<MH;j++)for(let i=0;i<MW;i++)if(s[j*MW+i]==='1'){const x=OX+(i+.5)*MC,z=OZ+(j+.5)*MC;o.add(zoneAt(x,z))}return o};
+function mapTab(L){const box=el('div','mapbox'),w=el('div','mapw'),c=el('canvas');c.setAttribute('role','img');c.setAttribute('aria-label','Map of the ocean, names listed below');drawMap(c);w.append(c);box.append(w);L.append(box);
+ const seen=seenBiomes(),F=mapFinds(),W2=w.clientWidth,k=W2/(NX*CS),H2=NZ*CS*k,at=(x,z)=>[(x-OX)*k,(z-OZ)*k],used=[];c.style.height=H2+'px';box.style.height=Math.ceil(H2)+'px';
+ const hit=r=>used.some(u=>r[0]<u[2]&&r[2]>u[0]&&r[1]<u[3]&&r[3]>u[1]),lab=(t,cl)=>{const e=el('span','ol '+cl,t);w.append(e);return e};
+ const [mx,mz]=at(me.p.x,me.p.z);used.push([mx-9,mz-9,mx+9,mz+9]);
+ for(const b in BPOS)if(seen.has(b)){const e=lab(BIO[b][0],'mb'),[x,y]=at(...BPOS[b]),a=e.offsetWidth,h=e.offsetHeight;let X=clamp(x-a/2,4,W2-a-4),Y=clamp(y-h/2,4,H2-h-4);for(const d of [0,-h,h,-2*h,2*h]){const r=[X,Y+d,X+a,Y+d+h];if(!hit(r)){Y+=d;break}}e.style.transform=`translate(${round(X)}px,${round(Y)}px)`;used.push([X,Y,X+a,Y+h])}
+ // discovery names go beside their dot wherever there is room
+ const place=(n,x,y,force)=>{const e=lab(n,'mf'),a=e.offsetWidth,h=22;for(const [X,Y] of [[x+12,y-11],[x-12-a,y-11],[x-a/2,y-31],[x-a/2,y+9]]){const r=[X,Y,X+a,Y+h];if(X>2&&X+a<W2-2&&Y>2&&Y+h<H2-2&&(force||!hit(r))){e.style.transform=`translate(${round(X)}px,${round(Y)}px)`;if(!force)used.push(r);return e}}e.remove();return null};
+ place('You',mx+6,mz);for(const f of F){const [x,y]=at(f.p.x,f.p.z);f.x=x;f.y=y;used.push([x-4,y-4,x+4,y+4])}for(const f of F)f.e=place(f.n,f.x,f.y);
+ // point at or tap a dot to read one that did not fit
+ let tip=null;const show=e=>{const r=w.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;let b=null,d=26;for(const f of F){const q=hypot(f.x-x,f.y-y);if(q<d){d=q;b=f}}if(tip&&tip.f===b)return;if(tip){tip.e.remove();tip=null}if(b&&!b.e){const e2=place(b.n,b.x,b.y,1);if(e2){e2.classList.add('mt');tip={e:e2,f:b}}}};w.onpointermove=show;w.onpointerdown=show;
+ box.scrollLeft=mx-box.clientWidth/2;
+ L.append(item('The ocean so far',touchMode?'It fills in as you swim. Drag the map sideways to see the rest, and tap a white dot to see its name.':'It fills in as you swim. Point at a white dot to see its name.'));
+ for(const b in BPOS)if(seen.has(b)){const l=F.filter(f=>zoneAt(f.p.x,f.p.z)===b).map(f=>f.n);L.append(item(BIO[b][0],l.length?l.join(', '):'Nothing else found here yet'))}
+ const left=Object.keys(BPOS).length-[...seen].filter(b=>BPOS[b]).length;if(left)L.append(item(left===1?'1 area left to explore':`${left} areas left to explore`,''))}
 // ---------- shop ----------
 const UPS=[['hide','Tough hide','+2 max health per level.',[100,250,550,1400,3200]],['regen','Regeneration','Heal faster.',[80,200,450,1200,2800]],['shield','Bubble shield','Blocks one hit. Regrows in 12 s, each level 2 s faster.',[250,500,900,1500,2400]],['camo','Camouflage','Stay hidden for 6 s, +1.5 s per level.',[60,180,420,900]],['fins','Speed','Swim faster.',[30,60,150,300,630]],['magnet','Magnet','Pulls shells to you from further away.',[30,80,180,350,700]],['ink','Energy tank','More ink for dashing and boosting.',[30,60,150,300,630]],['lamp','Deep lantern','Your glow reaches further into the dark.',[50,150,380]],['sonar','Sonar','Small arrows to clams, then to places you have not found.',[130,380]],['lucky','Lucky shells','12% chance per level that a shell counts double.',[100,300,650]],['pearl','Pearl diver','Clams open with one fewer whack per level. Level 2 can drop two pearls.',[150,450]],['spikes','Spiky skin','Stuns and bounces whatever bites you.',[200,550]]];
 const WINGS=600;let tab='Upgrades',tryS=null,tryH=null;const TABS=['Upgrades','Skins','Hats','Finds','Map'];
 const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
 for(const n of TABS){const b=el('button','',n);b.setAttribute('role','tab');b.onclick=()=>{tab=n;tryS=tryH=null;$('list').scrollTop=0;drawShop()};$('tabs').append(b)}
 function item(name,desc,btn,dis,cb,aria){const d=el('div','it'),l=el('div');l.append(el('b','',name));if(desc)l.append(el('p','',desc));d.append(l);if(!btn)d.classList.add('one');if(btn){const b=el('button','',btn);b.disabled=dis;b.onclick=cb;b.setAttribute('aria-label',aria||`${name}: ${btn}`);d.append(b)}return d}
-const shellsT=n=>`${n.toLocaleString('en-US')} shells`,pearlsT=n=>`${n} pearl${n===1?'':'s'}`;
+const shellsT=n=>`${n.toLocaleString('en-US')} shell${n===1?'':'s'}`,pearlsT=n=>`${n} pearl${n===1?'':'s'}`;
 const free=()=>!!S.admin;
 function buy(cur,n){if(free()){SFX.buy();return true}if(S[cur]<n){SFX.no();return false}S[cur]-=n;SFX.buy();hudDirty=1;return true}
 function reSquid(){sq.look(S.skin,S.hat,S.wings)}
@@ -1218,7 +1238,7 @@ function drawShop(){const L=$('list'),st=L.scrollTop,fi=[...L.querySelectorAll('
   for(const [id,n,d,c] of UPS){const lv=up(id),mxd=lv>=c.length;L.append(item(`${n}, level ${lv} of ${c.length}`,d,mxd?'Maxed':free()?'Free':shellsT(c[lv]),mxd||!free()&&S.shells<c[lv],()=>{if(buy('shells',c[lv])){const h0=maxHp();S.up[id]=lv+1;me.hp+=maxHp()-h0;if(id==='ink')me.ink=maxInk();if(id==='shield')me.shieldT=0;store();drawShop()}}))}}
  else if(tab==='Skins')for(const [n,,c] of SKINS){const own=S.skins.includes(n);const d=item(n,'',own?(S.skin===n?'Wearing':'Wear'):free()?'Free':pearlsT(c),own?S.skin===n:!free()&&S.pearls<c,()=>{if(!own){if(!buy('pearls',c))return;S.skins.push(n)}else SFX.buy();S.skin=n;tryS=null;reSquid();store();drawShop()});const t=el('button','',tryS===n?'Trying it on':'Try on');preview3(d,t,()=>{tryS=n;drawShop()},own);L.append(d)}
  else if(tab==='Hats')for(const [n,c,need] of HATS){const own=S.hats.includes(n);const d=item(n==='None'?'No hat':n,need&&!own&&!free()?`Make ${need} discoveries. You have ${S.found.length}.`:'',own?(S.hat===n?'Wearing':'Wear'):free()?'Free':need?'Locked':pearlsT(c),own?S.hat===n:!free()&&(need||S.pearls<c),()=>{if(!own){if(!buy('pearls',c))return;S.hats.push(n)}else SFX.buy();S.hat=n;tryH=null;reSquid();store();drawShop()});const t=el('button','',tryH===n?'Trying it on':'Try on');preview3(d,t,()=>{tryH=n;drawShop()},own);L.append(d)}
- else if(tab==='Map'){const c=el('canvas');c.style.cssText='width:100%;image-rendering:pixelated;display:block;border-radius:4px';c.setAttribute('aria-label','Map of the ocean');drawMap(c);L.append(c,item('The ocean so far','It fills in as you swim. You are the orange square, white dots are discoveries.'))}
+ else if(tab==='Map'){mapTab(L)}
  else{L.append(item(`${S.found.length} of ${DISC.length} discoveries`,'Swim close to something odd to log it.'));for(const n of [...S.found].reverse()){const q=DISC.find(d=>d[0]===n);if(q)L.append(item(q[0],q[1]))}const left=DISC.length-S.found.length;if(left)L.append(item(`${left} still out there`,'Sonar level 2 in Upgrades points to the nearest one.'))}
  L.scrollTop=st;if(fi>=0){const b=L.querySelectorAll('button')[fi];if(b&&!b.disabled)b.focus({preventScroll:true})}}
 const preview3=(d,t,cb,own)=>{if(own)return;t.onclick=cb;const w=el('div');d.classList.add('two');const b=d.lastChild;d.append(w);w.append(t,b)};

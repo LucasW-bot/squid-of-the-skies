@@ -2,7 +2,14 @@
 
 A pixel-art adventure. Guide a little orange squid from the deep ocean to the sky, then space, and finally home to Squidonia.
 
-## How to play
+## Play it now
+
+- 3D version (Act I, the ocean): https://lucasw-bot.github.io/squid-of-the-skies/3d/
+- Original 2D game: https://lucasw-bot.github.io/squid-of-the-skies/
+
+Both run in the browser, with nothing to install.
+
+## Play from a download
 
 Download `index.html` and open it in Chrome. Keep `cover.jpg` and `thumb.jpg` in the same folder as `index.html`.
 
