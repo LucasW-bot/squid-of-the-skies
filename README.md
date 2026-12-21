@@ -4,7 +4,7 @@ A pixel-art adventure. Guide a little orange squid from the deep ocean to the sk
 
 ## Play it now
 
-- 3D version (Act I, the ocean): https://lucasw-bot.github.io/squid-of-the-skies/3d/
+- 3D version (Act I, the ocean, and Act II, the skies): https://lucasw-bot.github.io/squid-of-the-skies/3d/
 - Original 2D game: https://lucasw-bot.github.io/squid-of-the-skies/
 
 Both run in the browser, with nothing to install.
@@ -15,4 +15,4 @@ Download `index.html` and open it in Chrome. Keep `cover.jpg` and `thumb.jpg` in
 
 ## The 3D version
 
-`3d/index.html` is Squid of the Skies 3D: Act I, the ocean, rebuilt in 3D pixel art. Open it in Chrome. It needs an internet connection, because it loads the Three.js library when it starts. It keeps its own save, separate from the 2D game.
+`3d/index.html` is Squid of the Skies 3D: Act I, the ocean, and Act II, the skies, rebuilt in 3D pixel art. Open it in Chrome. It needs an internet connection, because it loads the Three.js library when it starts. It keeps its own save, separate from the 2D game.
