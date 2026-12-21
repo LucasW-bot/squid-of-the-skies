@@ -36,7 +36,7 @@ h1,h2,p{margin:0}h2{font-size:32px;line-height:1.1;font-weight:400}
 #msg canvas{display:none;width:96px;height:120px;image-rendering:pixelated;background:var(--mid);border-radius:4px;grid-row:1/3;grid-column:1}#msg.face{grid-template-columns:96px minmax(0,1fr);grid-template-rows:auto 1fr;padding-left:16px}#msg.face canvas{display:block}#msg.face b,#msg.face span{grid-column:2}
 #disc{width:min(860px,calc(100vw - 32px));padding:20px 32px;text-align:center;display:grid;gap:8px;pointer-events:auto;border:6px solid var(--orange)}#disc b{font-size:64px;line-height:.9;color:var(--orange)}#disc p{font-size:24px}#disc p:first-child{font-size:32px;line-height:1}#disc p:last-child{font-size:20px;color:var(--pale)}
 #fx{position:fixed;inset:0;width:100%;height:100%;image-rendering:pixelated;pointer-events:none}
-#logT{display:flex;gap:8px}#logL{overflow-y:auto;touch-action:pan-y;width:100%;max-width:1080px;margin:0 auto;display:grid;gap:32px;align-content:start;padding:0 8px 24px 0}.lgA{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px 24px}.lgA h3{grid-column:1/-1;margin:0;font-size:32px;font-weight:400;color:var(--orange)}.lgA b{font-size:24px}.lgA p{color:var(--pale)}
+#logT{display:flex;gap:8px}#logL{overflow-y:auto;touch-action:pan-y;width:100%;max-width:1080px;margin:0 auto;display:grid;gap:32px;align-content:start;padding:0 8px 24px 0}.lgA{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px 24px}.lgA h3{grid-column:1/-1;margin:0;font-size:32px;font-weight:400;color:var(--orange)}.lgA b{font-size:24px}.lgA p{color:var(--pale)}.lgA.cl{grid-template-columns:minmax(0,680px);gap:24px}
 #pop{position:absolute;left:50%;top:34%;transform:translateX(-50%);font-size:24px;font-weight:400;white-space:nowrap}
 .arw{position:absolute;left:0;top:0;width:40px;height:40px;margin:-20px 0 0 -20px}.arw svg{display:block;width:100%;height:100%}
 .arw span{position:absolute;left:50%;top:38px;transform:translateX(-50%);white-space:nowrap}
@@ -82,7 +82,7 @@ h1,h2,p{margin:0}h2{font-size:32px;line-height:1.1;font-weight:400}
 #prev{width:100%;aspect-ratio:1;max-height:46vh;object-fit:contain;image-rendering:pixelated;background:#17335f;border-radius:4px;display:block}
 .side{display:grid;gap:16px;align-content:start}
 .tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
-#tabs button:last-child{grid-column:span 2}.list{overflow-y:auto;touch-action:pan-y;-webkit-overflow-scrolling:touch;display:grid;gap:24px;align-content:start;padding:4px 8px 24px 4px}
+.nav{display:flex;gap:8px}.list{overflow-y:auto;touch-action:pan-y;-webkit-overflow-scrolling:touch;display:grid;gap:24px;align-content:start;padding:4px 8px 24px 4px}
 .it{display:grid;grid-template-columns:minmax(0,1fr) 144px;gap:16px;align-items:center}
 b{font-weight:400}.it b{font-size:24px}.it p{color:var(--pale)}.it.two{grid-template-columns:minmax(0,1fr) 296px}.two>div:last-child{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
 .box{width:min(560px,100%);margin:auto;display:grid;gap:24px;max-height:100%;overflow-y:auto;touch-action:pan-y;padding:8px}
@@ -139,11 +139,11 @@ input[type=range]{flex:1;min-width:120px;height:44px;accent-color:var(--orange);
 <div id="title"><h1 class="ol">Squid<br>of the Skies<br>3D</h1><p class="ol" id="start">Filling the ocean</p></div>
 <div id="act" hidden><p class="ol">Act II: the skies</p><button class="go" id="keep">Fly</button></div>
 <section class="ov" id="shop" aria-label="Shop" hidden>
-  <div class="top"><h2>Shop</h2><div class="cash" id="cash"></div><button id="shopX">Close (E)</button></div>
+  <div class="top"><nav class="nav"></nav><div class="cash" id="cash"></div><button id="shopX">Close (E)</button></div>
   <div class="cols"><div class="side"><canvas id="prev" width="112" height="112"></canvas><div class="tabs" role="tablist" id="tabs"></div></div><div class="list" id="list"></div></div>
 </section>
 <section class="ov see" id="set" aria-label="Settings" hidden>
-  <div class="top"><h2>Settings</h2><button id="setX" class="go">Back to the sea</button></div>
+  <div class="top"><nav class="nav"></nav><button id="setX">Close</button></div>
   <div class="box">
     <div><div class="row" id="diff"><label>Difficulty</label><button data-d="peaceful">Peaceful</button><button data-d="medium">Medium</button><button data-d="hard">Hard</button></div></div>
     <p id="diffN"></p>
@@ -153,7 +153,6 @@ input[type=range]{flex:1;min-width:120px;height:44px;accent-color:var(--orange);
     <div class="row"><label>Camera</label><button id="fol" aria-pressed="false">Follow behind me</button><button id="camR">Reset camera</button></div>
     <div class="row"><label>Name tags</label><button id="tgB" aria-pressed="true">Show names</button></div>
     <div class="row"><label>Tips</label><button id="tpB" aria-pressed="true">Show tips</button></div>
-    <div class="row"><label>Discoveries</label><button id="logB">Open the log</button></div>
     <div class="row" id="rsR"><label>Buttons</label><button id="rsB" aria-pressed="false">Add rise and sink</button></div>
     <div class="row"><label>Mini map</label><button id="mnB" aria-pressed="true">Show mini map</button></div>
     <div class="row"><label>Admin</label><button id="adm" aria-pressed="false">Turn on admin mode</button></div>
@@ -168,9 +167,9 @@ input[type=range]{flex:1;min-width:120px;height:44px;accent-color:var(--orange);
     <div id="rs2" hidden><p>This erases your shells, pearls, upgrades and discoveries for good. Reset?</p><div class="row" style="margin-top:16px"><button id="resetY">Yes, erase it</button><button id="resetN" class="go">Keep my save</button></div></div>
   </div>
 </section>
-<section class="ov" id="log" aria-label="Discovery log" hidden style="grid-template-rows:auto auto minmax(0,1fr)">
-  <div class="top"><h2>Discovery log</h2><div class="cash" id="logC"></div><button id="logX">Close (L)</button></div>
-  <div class="top"><div id="logT"></div></div>
+<section class="ov" id="log" aria-label="Logs" hidden style="grid-template-rows:auto auto minmax(0,1fr)">
+  <div class="top"><nav class="nav"></nav><div class="cash" id="logC"></div><button id="logX">Close (L)</button></div>
+  <div class="top" id="logR"><div id="logT"></div></div>
   <div id="logL"></div>
 </section>
 <section class="ov see" id="dead" aria-label="You died" hidden><div></div><div class="box" style="text-align:center;justify-items:center"><h2 id="pun"></h2><p id="deadT"></p><button class="go" id="again">Swim again</button></div></section>
@@ -757,11 +756,11 @@ for(const b of $('touch').querySelectorAll('button')){const k=b.dataset.k;if(k==
 addEventListener('keydown',e=>{if(e.metaKey||e.ctrlKey||e.altKey)return;const c=e.code;if(MODE.m==='title'){begin();return}
  if(c==='Escape'){if(MODE.m==='shop')closeShop();else if(MODE.m==='log')closeLog();else if(MODE.m==='set')closeSet();else if(MODE.m==='play')openSet();return}
  if(e.repeat&&!K[c]&&MODE.m!=='play')return;
- if(MODE.m==='log'){if(c==='KeyL'&&!e.repeat)closeLog();return}if(MODE.m==='shop'){if(c==='KeyE'&&!e.repeat)closeShop();return}
+ if(MODE.m==='log'){if(!e.repeat&&(c==='KeyL'||c==='KeyJ'))(c==='KeyJ')===!!clueLog?closeLog():openBook(clueLog?0:1);if(c==='KeyE'&&!e.repeat)hop('shop');return}if(MODE.m==='shop'){if(c==='KeyE'&&!e.repeat)closeShop();if((c==='KeyL'||c==='KeyJ')&&!e.repeat)hop('log',c==='KeyJ'?1:0);return}
  if(c==='KeyM'&&!e.repeat){S.mute=S.mute?0:1;vols();toast(S.mute?'Sound off':'Sound on','',1.6);store();syncSet()}
  if(MODE.m==='act'&&(c==='Enter'||c==='Space')&&actT>6){endAct();return}
  if(MODE.m!=='play')return;if(TALK){e.preventDefault();if(!e.repeat&&/^(Space|Enter|KeyF|KeyE)$/.test(c))talkNext();return}if(/^(Space|Arrow|Shift|Tab)/.test(c))e.preventDefault();if(e.repeat)return;K[c]=1;wake();
- if(c==='KeyR')freeLook(1);if(c==='Equal'||c==='NumpadAdd')camZoom(.85);if(c==='Minus'||c==='NumpadSubtract')camZoom(1/.85);if(c==='KeyF')whack();if(c==='ShiftLeft'||c==='ShiftRight'||c==='KeyQ')inkDown();if(c==='KeyC')camo();if(c==='KeyG')glow();if(c==='KeyE')openShop();if(c==='KeyN')openMap();if(c==='KeyL')openLog()});
+ if(c==='KeyR')freeLook(1);if(c==='Equal'||c==='NumpadAdd')camZoom(.85);if(c==='Minus'||c==='NumpadSubtract')camZoom(1/.85);if(c==='KeyF')whack();if(c==='ShiftLeft'||c==='ShiftRight'||c==='KeyQ')inkDown();if(c==='KeyC')camo();if(c==='KeyG')glow();if(c==='KeyE')openShop();if(c==='KeyN')openMap();if(c==='KeyL')openLog();if(c==='KeyJ')openClues()});
 addEventListener('keyup',e=>{K[e.code]=0;if(e.code==='KeyR')freeLook(0);if(/^Shift|KeyQ/.test(e.code))inkUp()});
 const dropKeys=()=>{for(const k in K)K[k]=0;IN.up=IN.down=0;me.holdT=-1;freeLook(0)};
 addEventListener('blur',dropKeys);document.addEventListener('visibilitychange',()=>{if(document.hidden){dropKeys();save()}});addEventListener('pagehide',()=>save());
@@ -1989,7 +1988,7 @@ function moreLife(dt,t){const c=cam.position,q=(p,f)=>(p.x-c.x)**2+(p.y-c.y)**2+
 falc.L=falc.c.getLength();
 // ---------- shop ----------
 const UPS=[['hide','Tough hide','+2 max health per level.',[100,250,550,1400,3200]],['regen','Regeneration','Heal faster.',[80,200,450,1200,2800]],['shield','Bubble shield','Blocks one hit. Regrows in 12 s, each level 2 s faster.',[250,500,900,1500,2400]],['camo','Camouflage','Stay hidden for 6 s, +1.5 s per level.',[60,180,420,900]],['fins','Speed','Swim faster.',[30,60,150,300,630]],['magnet','Magnet','Pulls shells to you from further away.',[30,80,180,350,700]],['ink','Energy tank','More ink for dashing and boosting.',[30,60,150,300,630]],['lamp','Deep lantern','Your glow reaches further into the dark.',[50,150,380]],['sonar','Sonar','Small arrows to clams, then to places you have not found.',[130,380]],['lucky','Lucky shells','12% chance per level that a shell counts double.',[100,300,650]],['pearl','Pearl diver','Clams open with one fewer whack per level. Level 2 can drop two pearls.',[150,450]],['spikes','Spiky skin','Stuns and bounces whatever bites you.',[200,550]]];
-const WINGS=600;let tab='Upgrades',tryS=null,tryH=null;const TABS=['Upgrades','Skins','Hats','Finds','Map'];
+const WINGS=600;let tab='Upgrades',tryS=null,tryH=null;const TABS=['Upgrades','Skins','Hats','Map'];
 const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
 for(const n of TABS){const b=el('button','',n);b.setAttribute('role','tab');b.onclick=()=>{tab=n;tryS=tryH=null;$('list').scrollTop=0;drawShop()};$('tabs').append(b)}
 function item(name,desc,btn,dis,cb,aria){const d=el('div','it'),l=el('div');l.append(el('b','',name));if(desc)l.append(el('p','',desc));d.append(l);if(!btn)d.classList.add('one');if(btn){const b=el('button','',btn);b.disabled=dis;b.onclick=cb;b.setAttribute('aria-label',aria||`${name}: ${btn}`);d.append(b)}return d}
@@ -2003,7 +2002,6 @@ function drawShop(){const L=$('list'),st=L.scrollTop,fi=[...L.querySelectorAll('
  else if(tab==='Skins')for(const [n,,c] of SKINS){const own=S.skins.includes(n);const d=item(n,'',own?(S.skin===n?'Wearing':'Wear'):free()?'Free':pearlsT(c),own?S.skin===n:!free()&&S.pearls<c,()=>{if(!own){if(!buy('pearls',c))return;S.skins.push(n)}else SFX.buy();S.skin=n;tryS=null;reSquid();store();drawShop()});const t=el('button','',tryS===n?'Trying it on':'Try on');preview3(d,t,()=>{tryS=n;drawShop()},own);L.append(d)}
  else if(tab==='Hats')for(const [n,c,need] of HATS){const own=S.hats.includes(n);const d=item(n==='None'?'No hat':n,need&&!own&&!free()?`Make ${need} discoveries. You have ${S.found.length}.`:'',own?(S.hat===n?'Wearing':'Wear'):free()?'Free':need?'Locked':pearlsT(c),own?S.hat===n:!free()&&(need||S.pearls<c),()=>{if(!own){if(!buy('pearls',c))return;S.hats.push(n)}else SFX.buy();S.hat=n;tryH=null;reSquid();store();drawShop()});const t=el('button','',tryH===n?'Trying it on':'Try on');preview3(d,t,()=>{tryH=n;drawShop()},own);L.append(d)}
  else if(tab==='Map'){mapTab(L)}
- else{L.append(item(`${S.found.length} of ${DISC.length} discoveries`,`Get close to something odd to log it. ${[0,1,2].map(z=>{const a=DISC.filter(d=>(d.spc?2:d.sky?1:0)===z);return`${a.filter(d=>S.found.includes(d[0])).length} of ${a.length} ${['in the sea','in the sky','in space'][z]}`}).join(', ')}.`));for(const n of [...S.found].reverse()){const q=DISC.find(d=>d[0]===n);if(q)L.append(item(q[0],q[1]))}const left=DISC.length-S.found.length;if(left)L.append(item(`${left} still out there`,'Sonar level 2 in Upgrades points to the nearest one.'))}
  L.scrollTop=st;if(fi>=0){const b=L.querySelectorAll('button')[fi];if(b&&!b.disabled)b.focus({preventScroll:true})}}
 const preview3=(d,t,cb,own)=>{if(own)return;t.onclick=cb;const w=el('div');d.classList.add('two');const b=d.lastChild;d.append(w);w.append(t,b)};
 // live preview: the same squid rig in its own little scene
@@ -2013,12 +2011,16 @@ function preview(dt){pvA+=dt*.9;pvT-=dt;pv.look(tryS||S.skin,tryH||S.hat,S.wings
 const openShop=()=>{if(MODE.m!=='play'||TALK||RIDE)return;MODE.m='shop';unlock();dropKeys();tryS=tryH=null;$('shop').hidden=false;$('shopX').textContent=touchMode?'Close':'Close (E)';$('hud').hidden=true;$('touch').hidden=true;pv.first=1;drawShop();$('shopX').focus({preventScroll:true})};
 const closeShop=()=>{MODE.m='play';$('shop').hidden=true;$('hud').hidden=false;$('touch').hidden=!touchMode;save();cv.focus({preventScroll:true});lock()};$('shopX').onclick=closeShop;
 
+// one menu, three sections: settings, shop and logs
+const SECS=[['set','Settings'],['shop','Shop'],['log','Logs']];
+const hop=(k,b)=>{if(k==='shop'&&RIDE)return;for(const [i] of SECS)$(i).hidden=true;save();MODE.m='play';k==='set'?openSet():k==='shop'?openShop():openBook(b??clueLog);const n=$(k).querySelector('.nav [aria-pressed=true]');if(n)n.focus({preventScroll:true})};
+for(const [id] of SECS)for(const [k,n] of SECS){const b=el('button','',n);b.setAttribute('aria-pressed',k===id);b.onclick=()=>{if(k!==id)hop(k)};$(id).querySelector('.nav').append(b)}
 // ---------- settings ----------
 const DN={peaceful:'Nothing hurts you. Hunters just swim by.',medium:'The normal game. Dying drops a quarter of your shells.',hard:'More hunters, faster and sharper. Dying drops half your shells.'};
 const syncSet=()=>{for(const b of $('diff').querySelectorAll('button'))b.setAttribute('aria-pressed',b.dataset.d===S.diff);$('diffN').textContent=DN[S.diff];$('vM').value=S.vm;$('vS').value=S.vs;$('vL').value=S.look;$('inv').setAttribute('aria-pressed',!!S.inv);$('mute').setAttribute('aria-pressed',!!S.mute);$('cD').value=S.camD;$('cH').value=S.camH;$('cF').value=S.camF;$('tgB').setAttribute('aria-pressed',S.tags!==0);$('mnB').setAttribute('aria-pressed',S.mini!==0);$('tpB').setAttribute('aria-pressed',!S.noTips);$('rsB').setAttribute('aria-pressed',!!S.rs);$('rsR').hidden=!touchMode;$('touch').classList.toggle('rs',!!S.rs);$('fol').setAttribute('aria-pressed',!!S.follow);$('adm').setAttribute('aria-pressed',free());$('adm').textContent=free()?'Admin mode is on':'Turn on admin mode';$('admN').textContent=free()?'Everything in the shop is free. Turn it off to get your own upgrades and outfits back.':'Everything in the shop is free. Your own upgrades and outfits are put aside until you turn it off.'};
 for(const b of $('diff').querySelectorAll('button'))b.onclick=()=>{S.diff=b.dataset.d;for(const h of ALLH())if(h.st!=='roam'){h.st='roam';h.cd=3}syncSet();store()};
 for(const [i,k] of [['vM','vm'],['vS','vs'],['vL','look']])$(i).oninput=e=>{S[k]=+e.target.value;vols();store()};$('inv').onclick=()=>{S.inv=S.inv?0:1;syncSet();store()};$('mute').onclick=()=>{S.mute=S.mute?0:1;vols();syncSet();store()};
-for(const [a,b] of [['Mouse','Look around'],['WASD','Swim where you look'],['Scroll, + or -','Zoom, all the way in for first person'],['Right click or R','Hold to look around while you keep swimming'],['Space, X','Rise, sink'],['F or click','Whack, talk, start things'],['Shift or Q','Tap for ink and a dash, hold to boost'],['C','Camouflage'],['G','Glow, or an updraft in the sky'],['E','Shop'],['N','Map'],['L','Discovery log'],['M','Mute']])$('keys').append(el('b','',a),el('span','',b));
+for(const [a,b] of [['Mouse','Look around'],['WASD','Swim where you look'],['Scroll, + or -','Zoom, all the way in for first person'],['Right click or R','Hold to look around while you keep swimming'],['Space, X','Rise, sink'],['F or click','Whack, talk, start things'],['Shift or Q','Tap for ink and a dash, hold to boost'],['C','Camouflage'],['G','Glow, or an updraft in the sky'],['E','Shop'],['N','Map'],['L','Logs, discoveries'],['J','Logs, clues'],['M','Mute']])$('keys').append(el('b','',a),el('span','',b));
 const openSet=()=>{if(MODE.m!=='play'||TALK)return;MODE.m='set';unlock();dropKeys();$('rs2').hidden=true;$('rs1').hidden=false;$('keys').hidden=touchMode;syncSet();$('set').hidden=false;$('hud').hidden=true;$('touch').hidden=true;$('setX').focus({preventScroll:true})};
 const closeSet=()=>{MODE.m='play';$('set').hidden=true;$('hud').hidden=false;$('touch').hidden=!touchMode;save();cv.focus({preventScroll:true});lock()};$('setX').onclick=closeSet;
 for(const [i,k] of [['cD','camD'],['cH','camH'],['cF','camF']]){const e=$(i);e.oninput=()=>{S[k]=+e.value;$('set').classList.add('peek');store()};for(const n of ['change','blur','pointerup'])e.addEventListener(n,()=>$('set').classList.remove('peek'))}
@@ -2049,11 +2051,13 @@ let camoRd=0;function hud(dt){const G=goals();miniStep(dt,G);if(MODE.m==='play')
  const m=floor(S.time*1440/10)*10;$('clock').textContent=`${floor(m/60)}:${String(m%60).padStart(2,'0')}`;$('goal').textContent=G.g;camoHud();$('hurt').hidden=!(me.flT>0)}
 // ==================== the discovery log ====================
 for(const r of ROAM)r.c.getPointAt(r.u,r.m.position);for(const j of [...SJEL,...SPR])j.P=j.P||V3(j[0],j[1],j[2]);for(const h of HUNT)h.m.position.copy(h.p);const LOGA=DISC.map((d,i)=>d[0]==='The black hole'?LAY.length-1:d[0]==='Warm air'?0:d.sky?layI(discPos[i]().y):zoneAt(discPos[i]().x,discPos[i]().z));let logTab=0;
-function drawLog(){const L=$('logL');L.textContent='';[...$('logT').children].forEach((b,i)=>b.setAttribute('aria-pressed',i===logTab));if(logTab===3){drawCase();return}const mine=DISC.map((d,i)=>[d,LOGA[i]]).filter(([d])=>(d.spc?2:d.sky?1:0)===logTab),have=mine.filter(([d])=>S.found.includes(d[0])).length;$('logC').textContent=`${S.found.length} of ${DISC.length} found. ${have} of ${mine.length} here.${up('sonar')>1?'':' Sonar level 2 points to the nearest one'}`;
+function drawLog(){const L=$('logL');L.textContent='';const mine=DISC.map((d,i)=>[d,LOGA[i]]).filter(([d])=>(d.spc?2:d.sky?1:0)===logTab),have=mine.filter(([d])=>S.found.includes(d[0])).length;$('logC').textContent=`${have} of ${mine.length} found ${['in the sea','in the sky','in space'][logTab]}${up('sonar')>1?'':'. Sonar level 2 points to the nearest one'}`;
  for(const k of new Set(mine.map(m=>m[1]).sort((a,b)=>typeof a==='number'?a-b:0))){const a=mine.filter(m=>m[1]===k),f=a.filter(([d])=>S.found.includes(d[0])),seen=logTab===0?f.length||seenBiomes().has(k):(S.lay||0)>=k&&S.wings;const h=el('div','lgA');h.append(el('h3','',seen?`${typeof k==='number'?LAY[k][0]:BIO[k][0]}, ${f.length} of ${a.length}`:`Somewhere you have not been, 0 of ${a.length}`));for(const [d] of f){const r=el('div');r.append(el('b','',d[0]),el('p','',d[1]));h.append(r)}if(f.length<a.length)h.append(el('p','',`${a.length-f.length} still to find`));L.append(h)}L.scrollTop=0}
-['The sea','The sky','Space'].forEach((n,i)=>{const b=el('button','',n);b.onclick=()=>{logTab=i;drawLog()};$('logT').append(b)});
-const openLog=()=>{if(MODE.m!=='play'&&MODE.m!=='set'||TALK)return;if(MODE.m==='set')$('set').hidden=true;MODE.m='log';unlock();dropKeys();logTab=inSpc()?2:flying()?1:0;$('log').hidden=false;$('hud').hidden=true;$('touch').hidden=true;$('logX').textContent=touchMode?'Close':'Close (L)';drawLog();$('logX').focus({preventScroll:true})};
-const closeLog=()=>{MODE.m='play';$('log').hidden=true;$('hud').hidden=false;$('touch').hidden=!touchMode;cv.focus({preventScroll:true});lock()};$('logX').onclick=closeLog;$('logB').onclick=openLog;
+['Discoveries','Clues'].forEach((n,i)=>{const b=el('button','',n);b.onclick=()=>openBook(i);$('logT').append(b)});
+// one section, two tabs: the discoveries of the act you are in, and the clues, which are the same everywhere
+let clueLog=0;const openBook=k=>{if(MODE.m!=='play'&&MODE.m!=='log'||TALK)return;clueLog=k;MODE.m='log';unlock();dropKeys();logTab=inSpc()?2:flying()?1:0;$('log').hidden=false;$('hud').hidden=true;$('touch').hidden=true;$('logX').textContent=touchMode?'Close':'Close (L)';[...$('logT').children].forEach((b,i)=>b.setAttribute('aria-pressed',i===k));k?drawCase():drawLog();$('logT').children[k].focus({preventScroll:true})};
+const openLog=()=>openBook(0),openClues=()=>openBook(1);
+const closeLog=()=>{MODE.m='play';$('log').hidden=true;$('hud').hidden=false;$('touch').hidden=!touchMode;cv.focus({preventScroll:true});lock()};$('logX').onclick=closeLog;
 // ==================== talking: a portrait, a name, and words that type themselves out ====================
 const FACE={};const face=(n,f)=>FACE[n]=f;let fg=$('talkP').getContext('2d');const rc=(x,y,w,h,c)=>{fg.fillStyle=c;fg.fillRect(x,y,w,h)};
 const fSquid=(c,d,extra)=>()=>{for(let y=0;y<12;y++){const w=y<9?round(3+4.4*sin((y+1)/12*PI*.72)):7;rc(8-w,y+1,w*2,1,y%4===3?d:c)}rc(4,3,2,4,d);for(let i=0;i<5;i++)rc(2+i*3,13,2,3,i%2?d:c);rc(3,8,4,4,'#ffffff');rc(9,8,4,4,'#ffffff');rc(5,9,2,3,'#12121a');rc(10,9,2,3,'#12121a');extra&&extra()};
@@ -2126,7 +2130,8 @@ const TIP=[
  ['ink',()=>danger>.5&&me.p.y<4,()=>touchMode?'Something has seen you. Tap the drop to dash away in a cloud of ink, or tap the eye to hide.':'Something has seen you. Tap Shift to dash away in a cloud of ink, or press C to hide.'],
  ['boost',()=>me.ink<maxInk()*.7&&danger<.1,()=>touchMode?'Hold the drop to go fast for as long as your ink lasts. It fills up again quickly.':'Hold Shift to go fast for as long as your ink lasts. It fills up again quickly.'],
  ['glow',()=>me.p.y<-46&&!me.glow,()=>touchMode?'It is getting dark. Tap the little sun to glow.':'It is getting dark. Press G to glow.'],
- ['log',()=>S.found.length>1,()=>touchMode?'Tap the mini map for the big map. The menu has a log of everything you have found.':'L opens your discovery log and N opens the map.'],
+ ['log',()=>S.found.length>1,()=>touchMode?'Tap the mini map for the big map. The menu has your logs, with everything you have found.':'L opens your logs and N opens the map.'],
+ ['clue',()=>S.clue.length>0,()=>touchMode?'You found a clue. Read it again any time: open the menu, then Logs, then Clues.':'You found a clue. Press J to read your clues again any time.'],
  ['hurt',()=>me.hp<maxHp()*.45,()=>'Stay out of trouble for a few seconds and your health comes back by itself.'],
  ['fly',()=>S.ended&&me.p.y>30&&!inSpc(),()=>touchMode?'Dive to pick up speed, then pull up. The arrow button throws you upward.':'Dive to pick up speed, then pull up. G throws you upward.']];
 const upReady=()=>{const sk=flying(),b=S[sk?'coins':'shells'],r=sk?5:1;return UPS.some(u=>{const l=up(u[0]);return l<u[3].length&&u[3][l]*r<=b})};
@@ -2155,8 +2160,10 @@ const CLUES=[['The egg in the raindrop','Old Tuck saw you arrive. Not from the s
  ['The label on the plug','Under the plug, in small neat writing: "If you can read this, please go home. Not that one. The other one. Sorry. S."'],
  ['Uncle Sid','The Director of the Federal Cephalopod Bureau is a squid. He was the babysitter.']];
 const clue=i=>{if(S.clue.includes(i))return;S.clue.push(i);SFX.disc();toast(`Clue ${S.clue.length} of ${CLUES.length}: ${CLUES[i][0]}`,CLUES[i][1],9);hudDirty=1;store()};
-{const b=el('button','','The mystery');b.onclick=()=>{logTab=3;drawLog()};$('logT').append(b)}
-const drawCase=()=>{const L=$('logL');L.textContent='';$('logC').textContent=`${S.clue.length} of ${CLUES.length} clues`;const h=el('div','lgA');h.append(el('h3','','Where do you come from?'));for(const i of S.clue){const r=el('div');r.append(el('b','',CLUES[i][0]),el('p','',CLUES[i][1]));h.append(r)}if(!S.clue.length)h.append(el('p','','Nothing yet. Old Tuck, the turtle, looks as if he knows something.'));L.append(h);L.scrollTop=0};
+// where each clue came from, in the same order
+const CLUEW=['From Old Tuck, in the reef','From an FCB diver, at Professor Octavia\'s workshop','From Pilot Squidley, in the sky','From Scout Pip, in the Cloud Castle','From the stolen rocket blueprints','From the FCB nets, at the top of the sky','From the FCB flag, on the Moon','From Mochi, on the Moon','From the far side of the Moon','From the water of three worlds','From the bath plug, in the Milky Stream','From your family, in Squidonia'];
+const drawCase=()=>{const L=$('logL'),n=S.clue.length,tot=CLUES.length;L.textContent='';$('logC').textContent=`${n} of ${tot} clues`;const h=el('div','lgA cl');h.append(el('h3','',n<tot?'Where do you come from?':'Case closed'));S.clue.forEach((i,k)=>{const r=el('div');r.append(el('b','',`${k+1}. ${CLUES[i][0]}`),el('p','',CLUEW[i]),el('div','',CLUES[i][1]));h.append(r)});if(!n)h.append(el('p','','Nothing yet. Old Tuck, the turtle, looks as if he knows something.'));L.append(h);
+ if(n<tot){const g=el('div','lgA cl'),r=el('div');g.append(el('h3','','What to do next'));r.append(el('b','',goals().g.split('\n')[0]),el('p','',`${tot-n} ${tot-n===1?'clue':'clues'} still out there. Follow the story to find them.`));g.append(r);L.append(g)}L.scrollTop=0};
 
 // ---------- the FCB gets in the way ----------
 const RAID=[];for(let i=0;i<3;i++){const a=i*2.1,x=octo.position.x+cos(a)*13,z=octo.position.z+sin(a)*13;hunter('diver',x,z,octo.position.y+5);const h=HUNT[HUNT.length-1];h.raid=1;h.kod=0;RAID.push(h)}
@@ -2247,7 +2254,7 @@ const render=()=>{if(MODE.m!=='shop')drawView(RT,scene,cam,null,0)};
 function loop(n){requestAnimationFrame(loop);const dt=min(.05,(n-last)/1000||.016);last=n;if(window.__hold)return;update(dt);render()}
 resize();sky();reSquid();syncSet();me.hp=S.hp>0?min(S.hp,maxHp()):maxHp();me.ink=maxInk();ready=true;$('start').textContent=touchMode?'Tap to dive':'Click or press any key to dive';
 // small debug handle, handy in the console: squid.S is the save, squid.me the player
-window.squid={toastT:(a,b)=>{msgQ.length=0;msgT=0;toast(a,b,8,1)},RAID,BAR,FLAG,CLUES,clue,sidP,lidOn,sailP,bubP,piano,talk,talkNext,get TALK(){return TALK},NPC,npcTalk,Q1P,TUCK,octo,MOCHI,PAD,get RIDE(){return RIDE},launch,DOGP,rowb,MJ,foundFx,openLog,closeLog,LOGA,WB,MOON,CALA,EUR,HOME,PLUG,RIVS,CAD,FAM,SP3,P3,chartP,city,spGoal,NSKY,spcObj,LAKE,SQ,get trk(){return trk},trackAt,FX,wdC,pilotP:()=>squidley.position,SKH,HOOP,COIN,LAY,JETS,LIFT,CLOUDS,CLI,ISL,meadow,castle,templeS,nest,cmd,ssf,wst,caps,EYE,RB,SHEEP,BAL,SPR,SJEL,FLK,PARTS,BEC,pipP,bluP,station,calP,STK,flak,strikeAt,layI,updraft,startAct,goals,NSEA,CRW,CHK,surf,TAGS,tagScan,WALK,eels,combs,KR,BIO,TH,ROAM,LAMPS,zoneAt,grotto,tube,hollow,temple,linA,linB,inVol,isLava,iceAt,wal,blob,octo,skel,gong,disco,VOLS,U,get S(){return S},discPos,sq,CR,SCH,me,view,MODE,CLAMS,HUNT,SH,DISC,K,IN,cam,TH,chest,conchP,shelly,piano,wreck,cave,rip:ripS,roamP,jet,update,render,whack,dash,camo,glow,openShop,closeShop,hurt,ground,blockH,PL,gl,refreshScatter,respawn,cv,cat:()=>S};
+window.squid={toastT:(a,b)=>{msgQ.length=0;msgT=0;toast(a,b,8,1)},RAID,BAR,FLAG,CLUES,clue,sidP,lidOn,sailP,bubP,piano,talk,talkNext,get TALK(){return TALK},NPC,npcTalk,Q1P,TUCK,octo,MOCHI,PAD,get RIDE(){return RIDE},launch,DOGP,rowb,MJ,foundFx,openLog,openClues,closeLog,LOGA,WB,MOON,CALA,EUR,HOME,PLUG,RIVS,CAD,FAM,SP3,P3,chartP,city,spGoal,NSKY,spcObj,LAKE,SQ,get trk(){return trk},trackAt,FX,wdC,pilotP:()=>squidley.position,SKH,HOOP,COIN,LAY,JETS,LIFT,CLOUDS,CLI,ISL,meadow,castle,templeS,nest,cmd,ssf,wst,caps,EYE,RB,SHEEP,BAL,SPR,SJEL,FLK,PARTS,BEC,pipP,bluP,station,calP,STK,flak,strikeAt,layI,updraft,startAct,goals,NSEA,CRW,CHK,surf,TAGS,tagScan,WALK,eels,combs,KR,BIO,TH,ROAM,LAMPS,zoneAt,grotto,tube,hollow,temple,linA,linB,inVol,isLava,iceAt,wal,blob,octo,skel,gong,disco,VOLS,U,get S(){return S},discPos,sq,CR,SCH,me,view,MODE,CLAMS,HUNT,SH,DISC,K,IN,cam,TH,chest,conchP,shelly,piano,wreck,cave,rip:ripS,roamP,jet,update,render,whack,dash,camo,glow,openShop,closeShop,hurt,ground,blockH,PL,gl,refreshScatter,respawn,cv,cat:()=>S};
 requestAnimationFrame(loop);
 </script>
 </body>
